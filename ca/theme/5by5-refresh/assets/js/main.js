@@ -113,6 +113,25 @@
 	if (desktop.addEventListener) desktop.addEventListener('change', onChange);
 	else desktop.addListener(onChange);
 
+	/* ---------- "Show more" lists (testimonials on small screens) ---------- */
+	document.querySelectorAll('[data-more-btn]').forEach(function (btn) {
+		var list = document.getElementById(btn.getAttribute('aria-controls'));
+		if (!list) return;
+		btn.addEventListener('click', function () {
+			var open = btn.getAttribute('aria-expanded') !== 'true';
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			list.classList.toggle('is-expanded', open);
+			btn.textContent = btn.getAttribute(open ? 'data-less-label' : 'data-more-label');
+			if (open) {
+				var first = list.querySelector('.is-extra');
+				if (first) {
+					first.setAttribute('tabindex', '-1');
+					first.focus();
+				}
+			}
+		});
+	});
+
 	/* ---------- Reveal on scroll ---------- */
 	var reveal = document.querySelectorAll('[data-reveal]');
 	var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

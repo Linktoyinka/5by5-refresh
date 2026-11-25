@@ -146,6 +146,14 @@ foreach ( $fbf_pages as $fbf_path => $fbf_page ) {
 	$fbf_ids[ $fbf_path ] = $fbf_id;
 }
 
+/* Short summaries of each solution, shown on the home page. */
+$fbf_summaries = json_decode( (string) file_get_contents( __DIR__ . '/data/solution-summaries.json' ), true ); // phpcs:ignore
+foreach ( (array) $fbf_summaries as $fbf_slug => $fbf_summary ) {
+	if ( isset( $fbf_ids[ $fbf_slug ] ) ) {
+		update_post_meta( $fbf_ids[ $fbf_slug ], '_fbf_summary', $fbf_summary );
+	}
+}
+
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $fbf_ids['home'] );
 update_option( 'wp_page_for_privacy_policy', $fbf_ids['privacy-policy'] );
@@ -159,6 +167,17 @@ $fbf_case_images = array(
 );
 foreach ( $fbf_case_images as $fbf_file => $fbf_alt ) {
 	fbf_seed_image( $fbf_file, $fbf_alt );
+}
+
+/* ---------- Shared content: case studies, testimonials, clients, tools ---------- */
+foreach ( array( 'case-studies', 'testimonials', 'clients', 'tools' ) as $fbf_set ) {
+	$fbf_json = __DIR__ . '/data/' . $fbf_set . '.json';
+	if ( is_readable( $fbf_json ) ) {
+		$fbf_rows = json_decode( file_get_contents( $fbf_json ), true ); // phpcs:ignore
+		if ( is_array( $fbf_rows ) ) {
+			update_option( 'fbf_' . str_replace( '-', '_', $fbf_set ), $fbf_rows, false );
+		}
+	}
 }
 
 /* ---------- Menus ---------- */

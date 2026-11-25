@@ -1,0 +1,37 @@
+[
+ {
+  "slug": "telemiracle-2021",
+  "title": "Telemiracle 2021",
+  "summary": "Virtual appearances for over a hundred performers",
+  "text": "When COVID ruled out in-person appearances by over a hundred community members across the province, we stepped in to develop and implement a plan to have these artists, performers and community leaders appear virtually live for the 2021 Telemiracle production. Helping raise 5.6 million dollars during a lockdown!",
+  "figure": "$5.6M",
+  "figure_label": "raised during a lockdown",
+  "image": "telemiracle-2021.webp",
+  "solution": "virtual-and-hybrid-events"
+ },
+ {
+  "slug": "dingwall-guitars",
+  "title": "Dingwall Guitars",
+  "summary": "Marketing website and dealer order system",
+  "text": "Working with the Dingwall marketing team, we developed a robust marketing website to showcase their instruments as works of art, coupled with an internal management system for dealers to communicate and receive updates regarding outstanding orders.",
+  "image": "dingwall-guitars.webp",
+  "solution": "websites"
+ },
+ {
+  "slug": "verigrain",
+  "title": "Verigrain",
+  "summary": "Mobile apps connected to the online store",
+  "text": "Working with Verigrain through all stages of their product development, we assisted them in developing mobile apps that integrate with their online store. Connecting samples recorded with mobile devices with test orders fulfilled through the web store, through test report distribution to the end customer.",
+  "image": "verigrain.webp",
+  "solution": "websites",
+  "fit": "contain"
+ },
+ {
+  "slug": "dance-city-promotions",
+  "title": "Dance City Promotions",
+  "summary": "Registration, scheduling and performances",
+  "text": "We worked with Dance City Promotions to develop an entirely reimagined system for managing the registration, scheduling, and performances for large-scale dance competitions using the newest technology platforms to ensure future-proofing!",
+  "image": "dance-city-promotions.webp",
+  "solution": "websites"
+ }
+]

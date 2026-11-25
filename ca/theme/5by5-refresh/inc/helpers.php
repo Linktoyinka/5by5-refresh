@@ -147,3 +147,107 @@ function fbf_crumbs() {
 	$crumbs[] = array( get_the_title( $post ), '' );
 	return $crumbs;
 }
+
+/**
+ * Attachment ID of an image imported by the Playground seed.
+ *
+ * @param string $file Seed file name, e.g. "verigrain.webp".
+ * @return int
+ */
+function fbf_media_id( $file ) {
+	static $cache = array();
+	if ( ! isset( $cache[ $file ] ) ) {
+		$ids            = get_posts(
+			array(
+				'post_type'   => 'attachment',
+				'post_status' => 'inherit',
+				'meta_key'    => '_fbf_seed_file', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'  => $file, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		);
+		$cache[ $file ] = $ids ? (int) $ids[0] : 0;
+	}
+	return $cache[ $file ];
+}
+
+/**
+ * Responsive <img> for a seeded image (empty string when missing).
+ *
+ * @param string $file  Seed file name.
+ * @param string $sizes sizes attribute.
+ * @param array  $attr  Extra attributes.
+ * @return string
+ */
+function fbf_media_img( $file, $sizes, $attr = array() ) {
+	$id = fbf_media_id( $file );
+	if ( ! $id ) {
+		return '';
+	}
+	return wp_get_attachment_image(
+		$id,
+		'full',
+		false,
+		array_merge(
+			array(
+				'sizes'    => $sizes,
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+			),
+			$attr
+		)
+	);
+}
+
+/**
+ * Shared content saved by the seed (case studies, testimonials, clients, tools).
+ *
+ * @param string      $set case_studies|testimonials|clients|tools.
+ * @param string|null $tag Only rows tagged with (or whose solution is) this page slug.
+ * @return array
+ */
+function fbf_data( $set, $tag = null ) {
+	$rows = get_option( 'fbf_' . $set, array() );
+	if ( ! is_array( $rows ) ) {
+		return array();
+	}
+	if ( null === $tag ) {
+		return $rows;
+	}
+	return array_values(
+		array_filter(
+			$rows,
+			function ( $row ) use ( $tag ) {
+				return ( isset( $row['tags'] ) && in_array( $tag, (array) $row['tags'], true ) ) || ( isset( $row['solution'] ) && $row['solution'] === $tag );
+			}
+		)
+	);
+}
+
+/**
+ * The five solution pages, in menu order, with their menu descriptions.
+ *
+ * @return array List of [ 'id', 'slug', 'title', 'url', 'desc' ].
+ */
+function fbf_solutions() {
+	$out       = array();
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations['primary'] ) ) {
+		return $out;
+	}
+	foreach ( (array) wp_get_nav_menu_items( $locations['primary'] ) as $item ) {
+		if ( ! $item->menu_item_parent || 'page' !== $item->object ) {
+			continue;
+		}
+		$out[] = array(
+			'id'    => (int) $item->object_id,
+			'slug'  => get_post_field( 'post_name', $item->object_id ),
+			'title' => $item->title,
+			'url'   => $item->url,
+			'desc'  => $item->description,
+			'text'  => (string) get_post_meta( $item->object_id, '_fbf_summary', true ),
+		);
+	}
+	return $out;
+}

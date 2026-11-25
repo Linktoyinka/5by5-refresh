@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "falcon",
+  "name": "Falcon",
+  "tagline": "Hosting fleet management",
+  "url": "https://falcon.5by5.ca/"
+ },
+ {
+  "slug": "streamcontrol",
+  "name": "StreamControl",
+  "tagline": "Remote live-stream control",
+  "url": "https://streamcontrol.5by5.live/"
+ },
+ {
+  "slug": "showlock",
+  "name": "ShowLock",
+  "tagline": "Slides in step, on every screen",
+  "url": "https://github.com/5by5live/showlock-releases/releases/latest"
+ },
+ {
+  "slug": "dropshow",
+  "name": "Dropshow",
+  "tagline": "Live photo slideshows",
+  "url": "https://dropshow.5by5.live/"
+ },
+ {
+  "slug": "fortissimo",
+  "name": "Fortissimo",
+  "tagline": "Stage plots and band rigs",
+  "url": "https://fortissimo.live/"
+ },
+ {
+  "slug": "maplconnect",
+  "name": "MAPLConnect",
+  "tagline": "Canadian new-release registry",
+  "url": "https://maplconnect.ca/"
+ },
+ {
+  "slug": "media-project-manager",
+  "name": "Media Project Manager",
+  "tagline": "Video project timelines",
+  "url": "https://pm.drg.media/"
+ },
+ {
+  "slug": "srt-relay",
+  "name": "SRT Relay",
+  "tagline": "Live video relay",
+  "url": "https://relay.5by5.live/"
+ }
+]

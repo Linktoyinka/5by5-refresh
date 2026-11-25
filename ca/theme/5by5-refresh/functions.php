@@ -33,6 +33,7 @@ add_action(
 
 		add_image_size( 'fbf-wide', 1600, 0, false );
 		add_image_size( 'fbf-card', 800, 600, true );
+		add_image_size( 'fbf-sm', 640, 0, false );
 
 		register_nav_menus(
 			array(
@@ -199,4 +200,14 @@ add_filter(
 		$classes[] = 'fbf';
 		return $classes;
 	}
+);
+
+/** Slightly stronger WebP compression for generated image sizes. */
+add_filter(
+	'wp_editor_set_quality',
+	function ( $quality, $mime ) {
+		return 'image/webp' === $mime ? 74 : $quality;
+	},
+	10,
+	2
 );
