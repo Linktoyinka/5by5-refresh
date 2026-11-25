@@ -152,6 +152,7 @@ export interface Order {
 
 export interface CheckInEvent {
   ticketCode: string;
+  day: DayId;
   action: "in" | "undo";
   at: string;
   station: string;

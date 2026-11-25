@@ -170,3 +170,12 @@
   body { background: #fff; }
   .break-inside-avoid { break-inside: avoid; }
 }
+
+#badge-print { display: none; }
+@media print {
+  html.print-badge body * { visibility: hidden; }
+  html.print-badge #badge-print,
+  html.print-badge #badge-print * { visibility: visible; }
+  html.print-badge #badge-print { display: grid; gap: 0.25in; position: absolute; left: 0; top: 0; }
+  html.print-badge .badge { border-color: #999; }
+}
