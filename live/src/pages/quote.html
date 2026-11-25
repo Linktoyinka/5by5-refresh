@@ -1,0 +1,151 @@
+<!--page
+{
+  "title": "Request a quote | 5by5 Live",
+  "description": "Request a quote from 5by5 Live for live audio, webcasting, video production, tours and audio installations. Tell us the event, the date, the venue and what you need.",
+  "out": "request-a-quote/index.html",
+  "nav": "quote",
+  "bodyClass": "page-form",
+  "head": "<script src=\"/assets/js/forms.js\" defer></script>"
+}
+-->
+<section class="form-hero" aria-labelledby="page-h">
+  <div class="wrap form-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Request a quote</li></ol></nav>
+      <h1 id="page-h" class="page-h">Request a quote</h1>
+      <p class="lede">Tell us what the show is, when and where it happens, and what it needs. The more we know, the closer the first quote will be.</p>
+    </div>
+    <ol class="steps" aria-label="Form sections">
+      <li><a href="#qf-type"><span aria-hidden="true">1</span>The event</a></li>
+      <li><a href="#qf-when"><span aria-hidden="true">2</span>Date and venue</a></li>
+      <li><a href="#qf-services"><span aria-hidden="true">3</span>Services</a></li>
+      <li><a href="#qf-you"><span aria-hidden="true">4</span>Your details</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block quote-block" aria-label="Quote request form">
+  <div class="wrap quote-grid">
+    <div class="form-panel">
+      <form class="concept-form" id="quote-form" novalidate data-concept-form aria-labelledby="page-h">
+        <p class="form-note">All fields are required unless marked optional.</p>
+        <div class="error-summary" hidden tabindex="-1" role="group" aria-labelledby="qf-err-h">
+          <h2 id="qf-err-h">Please fix the following</h2>
+          <ul></ul>
+        </div>
+
+        <fieldset class="group" id="qf-type" data-required-group data-label="Event type" data-error="Choose the type of event.">
+          <legend><span class="legend-num" aria-hidden="true">1</span>What kind of event is it?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="event_type" value="Concert"><span>Concert</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Tour"><span>Tour</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Festival"><span>Festival</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Conference or convention"><span>Conference or convention</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Telethon or fundraiser"><span>Telethon or fundraiser</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Sports event"><span>Sports event</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Audio installation"><span>Audio installation</span></label>
+            <label class="tile"><input type="radio" name="event_type" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="qf-name-ev">Event name <span class="opt">(optional)</span></label>
+          <input id="qf-name-ev" name="event_name" type="text" data-label="Event name" aria-describedby="qf-name-ev-hint">
+          <p class="hint" id="qf-name-ev-hint">For example: Spring gala, annual convention, album release show.</p>
+        </div>
+
+        <fieldset class="group plain" id="qf-when">
+          <legend><span class="legend-num" aria-hidden="true">2</span>When and where?</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="qf-date">Event date</label>
+              <input id="qf-date" name="date" type="date" required data-min-today data-label="Date" data-error="Choose the event date. It can't be in the past.">
+            </div>
+            <div class="field">
+              <label for="qf-days">How many days?</label>
+              <select id="qf-days" name="days" data-label="Days">
+                <option>1 day</option><option>2 days</option><option>3 days</option><option>4 to 7 days</option><option>More than a week</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="qf-venue">Venue</label>
+              <input id="qf-venue" name="venue" type="text" required data-label="Venue" data-error="Enter the venue, or write &quot;not booked yet&quot;." aria-describedby="qf-venue-hint">
+              <p class="hint" id="qf-venue-hint">Name of the hall, theatre, hotel or site. "Not booked yet" is fine.</p>
+            </div>
+            <div class="field">
+              <label for="qf-city">City</label>
+              <input id="qf-city" name="city" type="text" autocomplete="address-level2" required data-label="City" data-error="Enter the city or town.">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qf-size">Expected audience <span class="opt">(optional)</span></label>
+            <select id="qf-size" name="audience" data-label="Audience">
+              <option value="">Not sure yet</option><option>Under 100</option><option>100 to 300</option><option>300 to 1,000</option><option>Over 1,000</option><option>Mostly online</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="group" id="qf-services" data-required-group data-label="Services" data-error="Choose at least one service.">
+          <legend><span class="legend-num" aria-hidden="true">3</span>What do you need? <span class="opt">Choose all that apply.</span></legend>
+          <div class="tiles checks">
+            <label class="tile"><input type="checkbox" name="services" value="Live audio"><span>Live audio<small>Mixing, PA and monitors</small></span></label>
+            <label class="tile"><input type="checkbox" name="services" value="Webcast or live stream"><span>Webcast or live stream<small>Online audience, virtual or hybrid</small></span></label>
+            <label class="tile"><input type="checkbox" name="services" value="Video production"><span>Video production<small>Cameras and recorded video</small></span></label>
+            <label class="tile"><input type="checkbox" name="services" value="Live recording"><span>Live recording<small>Audio recording of the show</small></span></label>
+            <label class="tile"><input type="checkbox" name="services" value="Tour management"><span>Tour management<small>For touring acts</small></span></label>
+            <label class="tile"><input type="checkbox" name="services" value="Audio installation"><span>Audio installation<small>Paging, PA or in-home speakers</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group plain" id="qf-you">
+          <legend><span class="legend-num" aria-hidden="true">4</span>Your details</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="qf-name">Your name</label>
+              <input id="qf-name" name="name" type="text" autocomplete="name" required data-label="Name" data-error="Enter your name.">
+            </div>
+            <div class="field">
+              <label for="qf-org">Organization <span class="opt">(optional)</span></label>
+              <input id="qf-org" name="organization" type="text" autocomplete="organization" data-label="Organization">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="qf-email">Email</label>
+              <input id="qf-email" name="email" type="email" autocomplete="email" required data-label="Email" data-error="Enter an email address like name@example.com.">
+            </div>
+            <div class="field">
+              <label for="qf-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\.\-]{7,20}" data-label="Phone" data-error="Enter a phone number using digits, like 306 555 0123.">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qf-msg">Anything else? <span class="opt">(optional)</span></label>
+            <textarea id="qf-msg" name="message" rows="5" maxlength="2000" data-label="Notes" aria-describedby="qf-msg-hint"></textarea>
+            <p class="hint" id="qf-msg-hint">Stage plot, run of show, budget, load-in times. Up to 2,000 characters.</p>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-signal btn-lg" type="submit">Send quote request</button>
+      </form>
+
+      <div class="confirm" hidden data-confirm-for="quote-form">
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <h2 class="h3" tabindex="-1">Request received. Loud and clear.</h2>
+        <p>On a live site, this would go to the 5by5 Live team, who would follow up with questions and a quote. Here's what you sent:</p>
+        <dl class="confirm-summary"></dl>
+        <p class="concept-note">This is a concept. Nothing was sent or stored. To get a real quote today, call 866.417.3326 or email web@5by5.ca.</p>
+        <button class="btn btn-ghost" type="button" data-reset>Start another request</button>
+      </div>
+    </div>
+
+    <aside class="quote-aside" aria-labelledby="aside-h">
+      <h2 id="aside-h" class="contact-h">Rather talk it through?</h2>
+      <p><a class="big-link" href="tel:+18664173326">866.417.3326</a></p>
+      <p><a class="big-link" href="mailto:web@5by5.ca">web@5by5.ca</a></p>
+      <p class="aside-note">Over 20 years of live performance and webcasting, from The Northern Pikes to Telemiracle.</p>
+    </aside>
+  </div>
+</section>
