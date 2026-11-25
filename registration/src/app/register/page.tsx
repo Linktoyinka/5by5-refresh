@@ -1,13 +1,15 @@
-import Link from "next/link";
+import { RegisterFlow } from "@/components/register/RegisterFlow";
+import { EVENT } from "@/data/event";
 
 export const metadata = { title: "Register" };
 
 export default function RegisterPage() {
   return (
-    <section className="wrap py-16">
-      <h1 className="text-[42px]">Register</h1>
-      <p className="mt-3 max-w-xl">The registration form is being set up. In the meantime, the passes and programme are on the event page.</p>
-      <Link href="/" className="btn btn-primary mt-6">Back to the event</Link>
-    </section>
+    <div className="wrap pb-16 pt-6 md:pt-10">
+      <p className="mb-4 text-[15px] text-muted">
+        {EVENT.name}, {EVENT.venue.name}, {EVENT.venue.city} and online
+      </p>
+      <RegisterFlow />
+    </div>
   );
 }

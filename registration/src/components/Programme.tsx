@@ -127,7 +127,7 @@ function SeatLine({ seats }: { seats: SeatCount }) {
       ? "Full in the room"
       : seats.status === "low"
         ? `${seats.remaining} of ${seats.capacity} seats left`
-        : `${seats.remaining} seats left`;
+        : `${seats.remaining} ${seats.remaining === 1 ? "seat" : "seats"} left`;
   return (
     <div className="mt-2.5 flex max-w-xs items-center gap-3">
       <div className="meter flex-1" data-status={seats.status} aria-hidden="true">
