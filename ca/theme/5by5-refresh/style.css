@@ -1,0 +1,14 @@
+/*
+Theme Name: 5by5 Refresh
+Theme URI: https://5by5.ca/
+Description: Concept UI refresh of 5by5.ca as a hand-coded classic theme. No page builder, no jQuery, one stylesheet plus inlined critical CSS. Concept refresh by Abdullahi Afolabi. Not affiliated with 5by5.
+Author: Abdullahi Afolabi
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fivebyfive
+*/
+
+/* Styles live in assets/css/critical.css (inlined in <head>) and assets/css/main.css. */

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "5by5 Refresh (concept)",
+		"description": "Boots the 5by5.ca concept refresh: activates the theme, then seeds pages, templates, menus and media from the mounted seed folder.",
+		"author": "Abdullahi Afolabi"
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "activateTheme",
+			"themeFolderName": "5by5-refresh"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; require '/wordpress/wp-content/fbf-seed/seed.php';"
+		}
+	]
+}
