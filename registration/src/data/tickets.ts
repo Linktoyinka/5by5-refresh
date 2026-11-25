@@ -1,0 +1,68 @@
+import type { TicketType, TicketTypeId } from "@/lib/types";
+
+export const TICKETS: TicketType[] = [
+  {
+    id: "full",
+    name: "In-person, full conference",
+    description: "All three days at TCU Place, every plenary, your choice of workshops, and the Friday awards dinner.",
+    priceCents: 59500,
+    capacity: 420,
+    attendance: "in-person",
+    days: "all",
+    sessionAccess: "all",
+    requires: ["licence"],
+    includes: ["3 days", "Awards dinner", "Up to 18 credits"],
+  },
+  {
+    id: "day",
+    name: "In-person, single day",
+    description: "One day of your choice, with that day's plenaries and workshops. Lunch included.",
+    priceCents: 26500,
+    capacity: 150,
+    attendance: "in-person",
+    days: "one",
+    sessionAccess: "all",
+    requires: ["licence"],
+    includes: ["1 day", "Lunch", "Credits for that day"],
+  },
+  {
+    id: "virtual",
+    name: "Virtual pass",
+    description: "Watch every streamed session live from anywhere, with chat questions to the speakers and 60 days of recordings.",
+    priceCents: 24500,
+    capacity: 600,
+    attendance: "virtual",
+    days: "all",
+    sessionAccess: "streamed",
+    requires: ["licence"],
+    includes: ["Live stream", "60-day replays", "Credits for streamed sessions"],
+  },
+  {
+    id: "student",
+    name: "Student, in person",
+    description: "Full conference for students in an accredited dental hygiene, therapy or assisting program. Bring your student card.",
+    priceCents: 14500,
+    capacity: 60,
+    attendance: "in-person",
+    days: "all",
+    sessionAccess: "all",
+    requires: ["student-id"],
+    includes: ["3 days", "Student mixer"],
+  },
+  {
+    id: "booth",
+    name: "Exhibitor booth",
+    description: "A 10 by 10 ft booth in the exhibit hall, Thursday and Friday, with badges for two booth staff.",
+    priceCents: 145000,
+    capacity: 24,
+    attendance: "in-person",
+    days: "all",
+    sessionAccess: "none",
+    requires: ["company"],
+    includes: ["10 x 10 ft booth", "2 staff badges", "Power and Wi-Fi"],
+  },
+];
+
+export const TICKET_BY_ID: Record<TicketTypeId, TicketType> = Object.fromEntries(
+  TICKETS.map((t) => [t.id, t]),
+) as Record<TicketTypeId, TicketType>;
