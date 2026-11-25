@@ -198,7 +198,7 @@ main:focus { outline: none; }
 /* ---------- Hero ---------- */
 .hero { position: relative; background: var(--bg); isolation: isolate; }
 .hero-media { position: relative; display: block; }
-.hero-media img { width: 100%; height: min(58svh, 27rem); object-fit: cover; object-position: 80% 45%; }
+.hero-media img { width: 100%; height: min(52svh, 22rem); object-fit: cover; object-position: 80% 45%; }
 .hero-media::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(11, 11, 12, .15) 0%, rgba(11, 11, 12, 0) 35%, rgba(11, 11, 12, .85) 85%, var(--bg) 100%);

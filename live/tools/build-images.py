@@ -41,10 +41,10 @@ def photo(name, slug, widths, trim=False, q=70):
 
 
 photo("IMG_3936.JPG", "foh-gala", [480, 800, 1200, 1600, 1920], trim=True)
-photo("IMG_3940.JPG", "crew-laptops", [480, 800, 1200, 1600], trim=True)
-photo("webcasting.png", "webcast-camera", [480, 800, 1200, 1600])
-photo("applause-audience-band-196652.jpg", "concert-crowd", [480, 800, 1200, 1600])
-photo("photo-1490971688337-f2c79913ea7d.jpg", "camera-rig", [480, 800, 1050])
+photo("IMG_3940.JPG", "crew-laptops", [240, 480, 800, 1200, 1600], trim=True)
+photo("webcasting.png", "webcast-camera", [240, 480, 800, 1200, 1600])
+photo("applause-audience-band-196652.jpg", "concert-crowd", [240, 480, 800, 1200, 1600])
+photo("photo-1490971688337-f2c79913ea7d.jpg", "camera-rig", [240, 480, 800, 1050])
 photo("team.jpg", "team", [480, 800, 1024])
 
 # Logos

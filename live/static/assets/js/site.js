@@ -18,16 +18,19 @@
     subItem.classList.toggle("is-open", open);
   };
 
-  toggle.addEventListener("click", () => setNav(toggle.getAttribute("aria-expanded") !== "true"));
+  // Mobile: open the services list together with the panel so it reads as a full menu.
+  // (Done on demand, not at load, to avoid a full style recalculation during page load.)
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    if (open && !desktop.matches) setSub(true);
+    setNav(open);
+  });
   subBtn && subBtn.addEventListener("click", () => setSub(subBtn.getAttribute("aria-expanded") !== "true"));
 
-  // Mobile: show the services list open by default so the panel reads as a full menu.
-  const sync = () => {
+  desktop.addEventListener("change", () => {
     setNav(false);
-    setSub(!desktop.matches);
-  };
-  sync();
-  desktop.addEventListener("change", sync);
+    setSub(false);
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;

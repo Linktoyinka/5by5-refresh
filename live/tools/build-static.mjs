@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "src");
@@ -29,6 +30,18 @@ function picture(attrs) {
   const load = a.eager ? ' fetchpriority="high"' : ' loading="lazy"';
   return `<picture${a.class ? ` class="${a.class}"` : ""}><source type="image/avif" srcset="${set("avif")}" sizes="${a.sizes}"><img src="/assets/img/${a.src}-${mid}.webp" srcset="${set("webp")}" sizes="${a.sizes}" width="${a.w}" height="${a.h}" alt="${a.alt ?? ""}"${load} decoding="async"></picture>`;
 }
+
+// static/assets/css/site.css is the source; pages link a minified copy, site.min.css.
+// (Inlining it was measured: it moved style work into the HTML parse task and raised
+// Total Blocking Time, so the stylesheet stays a separate, cacheable file.)
+const minCss = readFileSync(join(out, "assets/css/site.css"), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\s+/g, " ")
+  .replace(/\s*([{};,>])\s*/g, "$1")
+  .replace(/:\s+/g, ":")
+  .replace(/;}/g, "}")
+  .trim();
+writeFileSync(join(out, "assets/css/site.min.css"), minCss + "\n");
 
 const fill = (tpl, data) =>
   tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in data ? data[k] : `{{${k}}}`));
@@ -62,6 +75,7 @@ for (const file of readdirSync(join(src, "pages")).filter((f) => f.endsWith(".ht
     title: meta.title,
     description: meta.description,
     bodyClass: meta.bodyClass || "",
+    css: `<link rel="stylesheet" href="/assets/css/site.min.css?v=${createHash("md5").update(minCss).digest("hex").slice(0, 8)}">`,
     head: meta.head || "",
     header,
     footer: partials.footer,
