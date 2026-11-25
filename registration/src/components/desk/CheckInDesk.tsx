@@ -2,22 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EVENT } from "@/data/event";
-import { SEED_ORDERS } from "@/data/seed-orders";
 import { TICKET_BY_ID } from "@/data/tickets";
 import {
-  arrival, buildState, countArrivals, deskClock, deskTime, expectedOn, resolveScan, type ScanResult, searchAttendees,
-  seedCheckIns,
+  arrival, type buildState, countArrivals, deskClock, deskTime, expectedOn, resolveScan, type ScanResult, searchAttendees,
 } from "@/lib/checkin";
 import { joinUrl } from "@/lib/ics";
-import { appendCheckIn, useCheckIns } from "@/lib/store";
+import { appendCheckIn } from "@/lib/store";
 import type { Attendee, DayId } from "@/lib/types";
-import { useAllOrders } from "@/lib/use-all-orders";
 import { Icon } from "../Icon";
 import { Badge } from "./Badge";
+import { DeskTabs } from "./DeskTabs";
 import { Scanner } from "./Scanner";
+import { useDeskData } from "./useDeskData";
 
 const STATIONS = ["Lobby desk 1", "Lobby desk 2", "Exhibit hall door"];
-const SEED_EVENTS = seedCheckIns(SEED_ORDERS);
 
 type Panel =
   | { kind: "result"; result: ScanResult; source: "scan" | "typed" | "search" }
@@ -25,8 +23,7 @@ type Panel =
   | null;
 
 export function CheckInDesk() {
-  const orders = useAllOrders();
-  const localEvents = useCheckIns();
+  const { attendees, events, state } = useDeskData();
   const [day, setDay] = useState<DayId>("thu");
   const [station, setStation] = useState(STATIONS[0]);
   const [code, setCode] = useState("");
@@ -45,10 +42,7 @@ export function CheckInDesk() {
     return () => window.clearInterval(t);
   }, [day, openedAt]);
 
-  const attendees = useMemo(() => orders.flatMap((o) => o.attendees), [orders]);
   const byCode = useMemo(() => new Map(attendees.map((a) => [a.ticketCode, a])), [attendees]);
-  const events = useMemo(() => [...SEED_EVENTS, ...localEvents], [localEvents]);
-  const state = useMemo(() => buildState(events), [events]);
   const counts = useMemo(() => countArrivals(attendees, state, day), [attendees, state, day]);
   const results = useMemo(() => searchAttendees(attendees, query), [attendees, query]);
   const recent = useMemo(() => {
@@ -122,7 +116,8 @@ export function CheckInDesk() {
       {/* Desk bar: day, station, clock and the headline count */}
       <div className="border-b border-line bg-band">
         <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-3">
-          <h1 className="text-[30px]">Check-in</h1>
+          <h1 className="sr-only">Check-in desk</h1>
+          <DeskTabs current="checkin" />
           <div role="group" aria-label="Event day" className="flex rounded-[var(--radius-btn)] border border-line-strong bg-white p-0.5">
             {EVENT.days.map((d) => (
               <button
