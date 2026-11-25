@@ -15,7 +15,20 @@ const partials = {
   header: read("partials/header.html"),
   footer: read("partials/footer.html"),
   cta: read("partials/cta.html"),
+  more: read("partials/more.html"),
 };
+
+// <pic src="foh-gala" widths="480,800,1200" w="1920" h="1008" sizes="100vw" alt="..." class="x" eager>
+// expands to <picture> with AVIF + WebP srcsets of the files made by tools/build-images.py.
+function picture(attrs) {
+  const a = {};
+  for (const m of attrs.matchAll(/(\w+)(?:="([^"]*)")?/g)) a[m[1]] = m[2] ?? true;
+  const widths = a.widths.split(",").map(Number);
+  const set = (ext) => widths.map((w) => `/assets/img/${a.src}-${w}.${ext} ${w}w`).join(", ");
+  const mid = widths[Math.min(1, widths.length - 1)];
+  const load = a.eager ? ' fetchpriority="high"' : ' loading="lazy"';
+  return `<picture${a.class ? ` class="${a.class}"` : ""}><source type="image/avif" srcset="${set("avif")}" sizes="${a.sizes}"><img src="/assets/img/${a.src}-${mid}.webp" srcset="${set("webp")}" sizes="${a.sizes}" width="${a.w}" height="${a.h}" alt="${a.alt ?? ""}"${load} decoding="async"></picture>`;
+}
 
 const fill = (tpl, data) =>
   tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in data ? data[k] : `{{${k}}}`));
@@ -27,6 +40,16 @@ for (const file of readdirSync(join(src, "pages")).filter((f) => f.endsWith(".ht
   const meta = JSON.parse(m[1]);
   let body = raw.slice(m[0].length);
   body = body.replace(/\{\{>(\w+)\}\}/g, (_, k) => partials[k]);
+  // "Other services" list: drop the page we are on.
+  body = body.replace(new RegExp(`\\s*<li data-svc="${meta.nav}">[\\s\\S]*?</li>`), "");
+  // Hero image preload (AVIF) from "preload": {"src", "widths", "sizes"}
+  if (meta.preload) {
+    const { src: s, widths, sizes } = meta.preload;
+    const set = widths.split(",").map((w) => `/assets/img/${s}-${w}.avif ${w}w`).join(", ");
+    meta.head = (meta.head || "") + `<link rel="preload" as="image" type="image/avif" imagesrcset="${set}" imagesizes="${sizes}" fetchpriority="high">`;
+  }
+  body = body.replaceAll("{{tick}}", '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>');
+  body = body.replace(/<pic\s([^>]*?)\s*\/?>/g, (_, attrs) => picture(attrs));
 
   // Mark the current page in the navigation.
   let header = partials.header.replace(
