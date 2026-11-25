@@ -18,6 +18,9 @@ require_once ABSPATH . 'wp-admin/includes/media.php';
 
 $fbf_seed_dir = __DIR__;
 
+/* Page content is trusted seed markup: keep block classes and inline spans intact. */
+kses_remove_filters();
+
 /* ---------- Options ---------- */
 update_option( 'blogname', '5by5' );
 update_option( 'blogdescription', 'Web, Cloud and IT Solutions' );
@@ -37,7 +40,11 @@ update_option( 'permalink_structure', '/%postname%/' );
  */
 function fbf_seed_content( $slug ) {
 	$file = __DIR__ . '/content/' . str_replace( '/', '--', $slug ) . '.html';
-	return is_readable( $file ) ? trim( file_get_contents( $file ) ) : ''; // phpcs:ignore
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+	$html = trim( file_get_contents( $file ) ); // phpcs:ignore
+	return str_replace( '{{theme}}', get_template_directory_uri(), $html );
 }
 
 /**
@@ -87,8 +94,8 @@ $fbf_pages = array(
 	/* slug => [ title, template, menu_order, image, image alt ] */
 	'home'                               => array( 'Home', '', 0, '', '' ),
 	'websites'                           => array( 'Websites', 'templates/solution.php', 10, 'website-development.webp', 'A designer sketching website page layouts at a desk, with wireframes on a large monitor' ),
-	'websites/development'               => array( 'Website Development', '', 11, 'website-development.webp', 'A designer sketching website page layouts at a desk, with wireframes on a large monitor' ),
-	'websites/hosting-and-maintenance'   => array( 'Hosting and Maintenance', '', 12, 'hosting-maintenance.webp', 'Code on three monitors in a dark, blue-lit room' ),
+	'websites/development'               => array( 'Website Development', 'templates/solution.php', 11, 'website-development.webp', 'A designer sketching website page layouts at a desk, with wireframes on a large monitor' ),
+	'websites/hosting-and-maintenance'   => array( 'Website Hosting and Maintenance', 'templates/solution.php', 12, 'hosting-maintenance.webp', 'Code on three monitors in a dark, blue-lit room' ),
 	'virtual-and-hybrid-events'          => array( 'Virtual and Hybrid Events', 'templates/solution.php', 20, 'telemiracle-2021.webp', 'Two 5by5 operators at the video switcher during Telemiracle 2021, with program monitors above' ),
 	'microsoft-cloud-and-power-platform' => array( 'Microsoft Cloud and Power Platform', 'templates/solution.php', 30, 'microsoft-cloud.webp', 'A city skyline with cloud icons linked across the sky' ),
 	'cybersecurity'                      => array( 'Cybersecurity', 'templates/solution.php', 40, 'cybersecurity.webp', 'A hand holding a tablet, overlaid with connected padlock icons' ),
@@ -144,6 +151,17 @@ foreach ( $fbf_pages as $fbf_path => $fbf_page ) {
 		}
 	}
 	$fbf_ids[ $fbf_path ] = $fbf_id;
+}
+
+/* Per-page extras: footer call-to-action wording and the page's own booking link. */
+$fbf_meta = json_decode( (string) file_get_contents( __DIR__ . '/data/page-meta.json' ), true ); // phpcs:ignore
+foreach ( (array) $fbf_meta as $fbf_path => $fbf_fields ) {
+	if ( ! isset( $fbf_ids[ $fbf_path ] ) ) {
+		continue;
+	}
+	foreach ( $fbf_fields as $fbf_key => $fbf_value ) {
+		update_post_meta( $fbf_ids[ $fbf_path ], '_fbf_' . $fbf_key, $fbf_value );
+	}
 }
 
 /* Short summaries of each solution, shown on the home page. */

@@ -1,0 +1,32 @@
+{
+ "websites": {
+  "cta_kicker": "Have a website project?",
+  "cta_text": "No project is too big or too small for us. We help from the initial idea stage all the way through to implementation, and our team works with you to achieve your desired outcome.",
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/_TlTYmu9306MwffM11t2VQ2"
+ },
+ "websites/development": {
+  "cta_kicker": "Have a website project?",
+  "cta_text": "No project is too big or too small for us. We help from the initial idea stage all the way through to implementation, and our team works with you to achieve your desired outcome.",
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/_TlTYmu9306MwffM11t2VQ2"
+ },
+ "websites/hosting-and-maintenance": {
+  "cta_kicker": "Unsure which plan is best for your business?",
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/_TlTYmu9306MwffM11t2VQ2"
+ },
+ "virtual-and-hybrid-events": {
+  "cta_kicker": "Have an event coming up?",
+  "cta_text": "Let us help you make the most of technology to communicate with your audience, no matter where they are or what device they are on. Depending on the event, size, budget, timeline and location, we can help figure out the best solution for you.",
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/J2SU90XoSEqRbkIFvE9n_g2"
+ },
+ "microsoft-cloud-and-power-platform": {
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/WwKOzxvtBUqWOWf7le_UFw2"
+ },
+ "cybersecurity": {
+  "cta_kicker": "Cybercriminals used to only target big companies. Now they target everyone.",
+  "cta_text": "As hacking tools increase and evolve and more personal information is shared online, companies need to protect themselves, their clients and their data.",
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/QnwdBlRQEUmyILoO4KLMJQ2"
+ },
+ "network-and-it-services": {
+  "booking": "https://outlook.office365.com/owa/calendar/G5603b68821c7425a99663030c8500d11@objectified.com/bookings/s/EZAxCAW4rUqvhuGPmCsoxQ2"
+ }
+}

@@ -251,3 +251,41 @@ function fbf_solutions() {
 	}
 	return $out;
 }
+
+/**
+ * Booking link for the current page: the page's own Microsoft Bookings
+ * service when it has one, otherwise the general booking calendar.
+ *
+ * @return string
+ */
+function fbf_booking_url() {
+	if ( is_page() ) {
+		$url = get_post_meta( get_queried_object_id(), '_fbf_booking', true );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return FBF_BOOKING_URL;
+}
+
+/**
+ * Footer call-to-action wording, with per-page overrides from the seed.
+ *
+ * @return array kicker, title, text.
+ */
+function fbf_cta() {
+	$cta = array(
+		'kicker' => __( 'Have a project?', 'fivebyfive' ),
+		'title'  => __( 'Book a call and get started.', 'fivebyfive' ),
+		'text'   => __( 'We’ll provide you with the expert business advice and personalized IT solutions that will help you reach your goals.', 'fivebyfive' ),
+	);
+	if ( is_page() ) {
+		foreach ( array_keys( $cta ) as $key ) {
+			$value = get_post_meta( get_queried_object_id(), '_fbf_cta_' . $key, true );
+			if ( $value ) {
+				$cta[ $key ] = $value;
+			}
+		}
+	}
+	return $cta;
+}

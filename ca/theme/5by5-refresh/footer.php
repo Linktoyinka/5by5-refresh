@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $fbf_show_cta = apply_filters( 'fbf_show_footer_cta', ! is_page( 'contact' ) && ! is_404() );
+$fbf_cta      = fbf_cta();
 ?>
 </main>
 
@@ -18,12 +19,12 @@ $fbf_show_cta = apply_filters( 'fbf_show_footer_cta', ! is_page( 'contact' ) && 
 	<section class="cta-band" aria-labelledby="cta-band-title">
 		<div class="wrap cta-band__inner">
 			<div class="cta-band__copy">
-				<p class="cta-band__kicker"><?php esc_html_e( 'Have a project?', 'fivebyfive' ); ?></p>
-				<h2 class="cta-band__title" id="cta-band-title"><?php esc_html_e( 'Book a call and get started.', 'fivebyfive' ); ?></h2>
-				<p class="cta-band__text"><?php esc_html_e( 'We’ll provide you with the expert business advice and personalized IT solutions that will help you reach your goals.', 'fivebyfive' ); ?></p>
+				<p class="cta-band__kicker"><?php echo esc_html( $fbf_cta['kicker'] ); ?></p>
+				<h2 class="cta-band__title" id="cta-band-title"><?php echo esc_html( $fbf_cta['title'] ); ?></h2>
+				<p class="cta-band__text"><?php echo esc_html( $fbf_cta['text'] ); ?></p>
 			</div>
 			<div class="cta-band__actions">
-				<a class="btn btn--lime btn--lg" href="<?php echo esc_url( FBF_BOOKING_URL ); ?>">
+				<a class="btn btn--lime btn--lg" href="<?php echo esc_url( fbf_booking_url() ); ?>">
 					<?php esc_html_e( 'Book a call', 'fivebyfive' ); ?>
 					<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</a>

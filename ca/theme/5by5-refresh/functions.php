@@ -211,3 +211,7 @@ add_filter(
 	10,
 	2
 );
+
+/* theme.json exists only so groups render without the legacy inner wrapper; block CSS stays off. */
+add_filter( 'should_load_separate_core_block_assets', '__return_false' );
+add_filter( 'should_load_block_assets_on_demand', '__return_false' );

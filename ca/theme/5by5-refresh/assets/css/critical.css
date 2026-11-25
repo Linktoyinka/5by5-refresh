@@ -509,3 +509,20 @@ html:not(.js) .nav__sub { display: block; }
 .crumbs a { text-decoration: none; padding-block: var(--s-2); }
 .crumbs a:hover { color: var(--white); text-decoration: underline; }
 .crumbs [aria-current] { color: var(--on-dark); }
+
+/* ---------- Solution hero ---------- */
+.sol-hero { background: var(--ink); color: var(--on-dark); }
+.sol-hero__inner {
+	display: grid;
+	gap: var(--s-7);
+	padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 1.5rem + 5vw, 6rem);
+}
+.sol-hero__title { max-width: 16ch; font-size: var(--t-2xl); letter-spacing: -.03em; }
+.sol-hero__intro { max-width: 40ch; margin-top: var(--s-5); color: var(--on-dark-muted); font-size: var(--t-md); }
+.sol-hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+.sol-hero__media { overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--r-lg); background: var(--slate); }
+.sol-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 64em) {
+	.sol-hero__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: var(--s-8); align-items: center; }
+	.sol-hero__media { aspect-ratio: 4 / 3.4; }
+}
