@@ -69,7 +69,11 @@ function chooseSessions(ticket: TicketTypeId, day: DayId | null): string[] {
   if (t.sessionAccess === "none") return [];
   const pool = BOOKABLE.filter((s) => (day ? s.day === day : true) && (t.sessionAccess === "all" || s.streamed));
   const chosen: Session[] = [];
-  const order = [...pool].sort((a, b) => rand() * POPULARITY[b.id] - rand() * POPULARITY[a.id]);
+  // Weighted shuffle with one key per session, so the result never depends on the engine's sort algorithm.
+  const order = pool
+    .map((s) => ({ s, key: Math.pow(rand(), 1 / POPULARITY[s.id]) }))
+    .sort((x, y) => y.key - x.key)
+    .map((x) => x.s);
   for (const s of order) {
     if (chosen.some((c) => overlaps(c, s))) continue;
     if (rand() > 0.68) continue;
@@ -202,7 +206,7 @@ function buildSeed(): Order[] {
     drafts.push({ attendees, promo: p, createdAt, purchaser: size >= 3 ? `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}` : undefined });
   }
 
-  drafts.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  drafts.sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
   return drafts.map((d, i): Order => {
     const lead = d.attendees[0];
     const purchaserName = d.purchaser ?? `${lead.firstName} ${lead.lastName}`;

@@ -10,7 +10,8 @@ import {
   creditsFor, displayName, type Draft, type DraftAttendee, emptyDraft, MAX_ATTENDEES, newAttendee, pruneSessions, STEPS,
   validateStep,
 } from "@/lib/registration";
-import { clearDraft, loadDraft, saveDraft, useAllOrders } from "@/lib/store";
+import { clearDraft, loadDraft, saveDraft } from "@/lib/store";
+import { useAllOrders } from "@/lib/use-all-orders";
 import type { Purchaser, TicketTypeId } from "@/lib/types";
 import { Icon } from "../Icon";
 import { AttendeeForm } from "./AttendeeForm";

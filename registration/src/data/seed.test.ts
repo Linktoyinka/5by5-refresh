@@ -11,6 +11,9 @@ const attendees = SEED_ORDERS.flatMap((o) => o.attendees);
 describe("seed data", () => {
   it("is deterministic in size", () => {
     expect(attendees.length).toBe(312 + 97 + 241 + 52 + 19);
+    // The browser and Node must build the same seed, or references and codes drift.
+    expect(SEED_ORDERS.length).toBe(406);
+    expect(SEED_ORDERS[405].reference).toBe("R27-1406");
   });
 
   it("never oversells a ticket type", () => {

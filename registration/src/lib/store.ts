@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { useSyncExternalStore } from "react";
 import type { Draft } from "@/lib/registration";
 import type { CheckInEvent, Order } from "@/lib/types";
 
@@ -79,12 +78,6 @@ export function useLocalOrders(): Order[] {
     () => snapshot(KEYS.orders, NO_ORDERS),
     () => NO_ORDERS,
   );
-}
-
-/** Seed orders plus anything registered on this device. */
-export function useAllOrders(): Order[] {
-  const local = useLocalOrders();
-  return useMemo(() => (local.length ? [...SEED_ORDERS, ...local] : SEED_ORDERS), [local]);
 }
 
 export function saveOrder(order: Order): boolean {

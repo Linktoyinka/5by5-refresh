@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { SeatCount } from "@/lib/capacity";
+import { type SeatCount, seatCount, sessionBooked } from "@/lib/capacity";
+import { useLocalOrders } from "@/lib/store";
 import { clock, credits, price } from "@/lib/format";
 import type { DayId, EventDay, Session } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -32,6 +33,13 @@ export function Programme({ days, sessions, seats }: Props) {
     tabs.current[next]?.focus();
   }
 
+  // Seed counts come from the server; add any orders made on this device.
+  const local = useLocalOrders();
+  const live = (id: string): SeatCount | null => {
+    const seed = seats[id];
+    if (!seed || !local.length) return seed ?? null;
+    return seatCount(seed.capacity, seed.taken + sessionBooked(local, id));
+  };
   const daySessions = sessions.filter((s) => s.day === active);
   const starts = [...new Set(daySessions.map((s) => s.start))];
 
@@ -72,7 +80,7 @@ export function Programme({ days, sessions, seats }: Props) {
               {daySessions
                 .filter((s) => s.start === start)
                 .map((s) => (
-                  <SessionRow key={s.id} session={s} seats={seats[s.id] ?? null} />
+                  <SessionRow key={s.id} session={s} seats={live(s.id)} />
                 ))}
             </ul>
           </div>

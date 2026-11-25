@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { Programme } from "@/components/Programme";
+import { TicketSeats } from "@/components/TicketSeats";
 import { EVENT } from "@/data/event";
 import { SEED_ORDERS } from "@/data/seed-orders";
 import { SESSIONS } from "@/data/sessions";
@@ -98,20 +99,12 @@ export default function EventPage() {
                       {t.id === "booth" ? "per booth" : "per person"}
                     </span>
                   </p>
-                  <div>
-                    <div className="meter" data-status={s.status} aria-hidden="true">
-                      <span style={{ width: `${(s.taken / s.capacity) * 100}%` }} />
-                    </div>
-                    <p
-                      className={`tabular mt-1.5 text-sm ${
-                        s.status === "low" ? "font-medium text-amber" : s.status === "full" ? "font-medium text-red" : "text-muted"
-                      }`}
-                    >
-                      {s.status === "full"
-                        ? "Sold out"
-                        : `${s.remaining} of ${s.capacity} ${t.id === "booth" ? "booths" : "places"} left`}
-                    </p>
-                  </div>
+                  <TicketSeats
+                    ticketId={t.id}
+                    capacity={t.capacity}
+                    seedTaken={s.taken}
+                    unit={t.id === "booth" ? "booths" : "places"}
+                  />
                   <Link
                     href={`/register?pass=${t.id}`}
                     className="btn btn-ghost justify-self-start"
