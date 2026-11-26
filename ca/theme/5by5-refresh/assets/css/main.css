@@ -374,9 +374,78 @@
 	background: var(--paper);
 }
 .quote--card .quote__mark { font-size: 4.5rem; }
-.quote--card .quote__text { margin-bottom: var(--s-6); }
 .quote--card .quote__text p { font-size: 1.0625rem; line-height: 1.55; }
 .quote--card .quote__by { margin-top: auto; }
+/* Every card is the same fixed height: quote from the top, attribution pinned
+   to the bottom, longer quotes clamped with "Read more". */
+.voices__card .quote { height: 33rem; overflow: hidden; }
+@media (min-width: 48em) {
+	.voices__card .quote { height: 30rem; }
+}
+@media (min-width: 80em) {
+	.voices__card .quote { height: 28rem; }
+}
+html:not(.js) .voices__card .quote, .voices__card .quote--card.is-full { height: auto; }
+/* Long quotes are clamped in cards (with JavaScript); "Read full quote" opens them in a dialog. */
+.js .quote--card .quote__text p {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 9;
+	line-clamp: 9;
+	overflow: hidden;
+}
+@media (min-width: 48em) {
+	.js .quote--card .quote__text p { -webkit-line-clamp: 7; line-clamp: 7; }
+}
+.quote--card .quote__text { margin-bottom: var(--s-4); }
+.quote__more {
+	align-self: flex-start;
+	min-height: 2.75rem;
+	margin-bottom: var(--s-4);
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--text);
+	font-weight: 650;
+	text-decoration: underline;
+	text-decoration-color: var(--lime);
+	text-decoration-thickness: 2px;
+	text-underline-offset: .25em;
+	cursor: pointer;
+}
+.quote__more:hover { text-decoration-color: var(--text); }
+.quote__more.is-pending { visibility: hidden; }
+html:not(.js) .quote__more { display: none; }
+
+.qdialog {
+	width: min(44rem, calc(100vw - 2rem));
+	max-height: calc(100vh - 2rem);
+	padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+	border: 0;
+	border-radius: var(--r-lg);
+	background: var(--white);
+	color: var(--text);
+	overflow: auto;
+}
+.qdialog::backdrop { background: rgba(14, 17, 22, .72); }
+.qdialog .quote__text p { font-size: var(--t-md); line-height: 1.55; }
+.qdialog .quote__mark { font-size: 4.5rem; }
+.qdialog__close {
+	position: absolute;
+	top: var(--s-3);
+	right: var(--s-3);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 0;
+	border-radius: 50%;
+	background: var(--paper);
+	color: var(--text);
+	cursor: pointer;
+}
+.qdialog__close:hover { background: var(--ink); color: var(--lime); }
 @media (min-width: 48em) {
 	.voices__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -397,8 +466,6 @@
 }
 .qslider__slide { scroll-snap-align: start; }
 @media (max-width: 47.99em) {
-	/* One card at a time on phones: let each card keep its own height. */
-	.qslider__track { align-items: start; }
 	.voices--slider .voices__head { flex-direction: column; align-items: stretch; }
 	.voices--slider .qslider__count { min-width: 0; margin-right: auto; text-align: left; }
 }
@@ -933,3 +1000,4 @@ html:not(.js) .qslider__controls { display: none; }
 .tools__concept { border-top-style: dashed; }
 .tools__concept .tool__access { display: block; margin-top: var(--s-3); }
 @media (min-width: 56em) { .tools__concept .tool__cta { justify-content: flex-end; margin-top: 0; } }
+.js .quote--card.is-full .quote__text p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }

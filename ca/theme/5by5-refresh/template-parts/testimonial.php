@@ -31,6 +31,12 @@ if ( '' === $fbf_name ) {
 <figure class="quote quote--<?php echo esc_attr( $fbf_size . $fbf_long ); ?>">
 	<span class="quote__mark" aria-hidden="true">&ldquo;</span>
 	<blockquote class="quote__text"><p><?php echo esc_html( $fbf_row['quote'] ); ?></p></blockquote>
+	<?php if ( 'card' === $fbf_size ) : ?>
+	<button class="quote__more is-pending" type="button" tabindex="-1" aria-hidden="true" data-quote-open>
+		<?php esc_html_e( 'Read more', 'fivebyfive' ); ?>
+		<span class="screen-reader-text"><?php /* translators: %s: person or organisation. */ echo esc_html( sprintf( __( 'from %s', 'fivebyfive' ), $fbf_name ) ); ?></span>
+	</button>
+	<?php endif; ?>
 	<figcaption class="quote__by">
 		<?php if ( $fbf_logo ) : ?>
 		<img class="quote__logo" src="<?php echo esc_url( fbf_asset( 'img/clients/' . $fbf_logo ) ); ?>" width="200" height="150" alt="" loading="lazy" decoding="async">

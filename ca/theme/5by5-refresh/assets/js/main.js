@@ -213,7 +213,11 @@
 			count.textContent = (first === last ? first : first + '–' + last) + ' / ' + slides.length;
 			prev.setAttribute('aria-disabled', first === 1 ? 'true' : 'false');
 			next.setAttribute('aria-disabled', last === slides.length ? 'true' : 'false');
-			slides.forEach(function (s) { s.setAttribute('aria-hidden', shown.indexOf(s) > -1 ? 'false' : 'true'); });
+			slides.forEach(function (s) {
+				var off = shown.indexOf(s) < 0;
+				s.setAttribute('aria-hidden', off ? 'true' : 'false');
+				s.inert = off;
+			});
 		};
 		var go = function (dir) {
 			track.scrollBy({ left: dir * step(), behavior: still.matches ? 'auto' : 'smooth' });
@@ -243,6 +247,57 @@
 		root.querySelector('[data-qslider-controls]').classList.remove('is-pending');
 		update();
 	});
+
+	/* ---------- Clamped testimonial cards: "Read full quote" in a dialog ---------- */
+	var cards = Array.prototype.slice.call(document.querySelectorAll('.quote--card'));
+	if (cards.length && window.HTMLDialogElement) {
+		var dialog, opener;
+		var check = function (card) {
+			var p = card.querySelector('.quote__text p');
+			var btn = card.querySelector('[data-quote-open]');
+			if (!p.clientHeight) return;
+			var clamped = p.scrollHeight > p.clientHeight + 2;
+			btn.classList.toggle('is-pending', !clamped);
+			btn.setAttribute('tabindex', clamped ? '0' : '-1');
+			btn.setAttribute('aria-hidden', clamped ? 'false' : 'true');
+		};
+		var checkAll = function () { cards.forEach(check); };
+		var open = function (card, btn) {
+			if (!dialog) {
+				dialog = document.createElement('dialog');
+				dialog.className = 'qdialog';
+				dialog.addEventListener('close', function () { if (opener) opener.focus(); });
+				dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+				document.body.appendChild(dialog);
+			}
+			var copy = card.cloneNode(true);
+			copy.className = 'quote quote--dialog';
+			copy.querySelector('[data-quote-open]').remove();
+			var name = card.querySelector('.quote__name');
+			dialog.setAttribute('aria-label', (btn.textContent || '').replace(/\s+/g, ' ').trim());
+			dialog.innerHTML = '<button class="qdialog__close" type="button"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="screen-reader-text">Close</span></button>';
+			dialog.appendChild(copy);
+			dialog.querySelector('.qdialog__close').addEventListener('click', function () { dialog.close(); });
+			opener = btn;
+			dialog.showModal();
+			if (name) dialog.querySelector('.qdialog__close').focus();
+		};
+		cards.forEach(function (card) {
+			var btn = card.querySelector('[data-quote-open]');
+			btn.addEventListener('click', function () { open(card, btn); });
+		});
+		if ('IntersectionObserver' in window) {
+			var seen = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) { if (en.isIntersecting) check(en.target); });
+			});
+			cards.forEach(function (c) { seen.observe(c); });
+		}
+		window.addEventListener('resize', checkAll);
+		checkAll();
+	} else {
+		/* No <dialog> support: show the full text instead of a clamp. */
+		cards.forEach(function (c) { c.classList.add('is-full'); });
+	}
 
 	/* ---------- Reveal on scroll ---------- */
 	var reveal = document.querySelectorAll('[data-reveal]');
