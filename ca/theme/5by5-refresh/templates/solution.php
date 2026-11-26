@@ -3,7 +3,8 @@
  * Template Name: Solution
  *
  * A 5by5 solution page: hero with the page photo, the page's block content,
- * related case studies and testimonials, then the other solutions.
+ * the in-house tools used for this work and client testimonials, then the
+ * other solutions.
  *
  * @package FiveByFive_Refresh
  */
@@ -23,16 +24,25 @@ while ( have_posts() ) :
 	$fbf_slug      = $fbf_root->post_name;
 
 	$fbf_ill = array(
-		'websites'                           => 'ill-websites',
-		'virtual-and-hybrid-events'          => 'ill-events',
-		'microsoft-cloud-and-power-platform' => 'ill-cloud',
-		'cybersecurity'                      => 'ill-security',
-		'network-and-it-services'            => 'ill-network',
+		'websites'                           => 'ill-websites.webp',
+		'virtual-and-hybrid-events'          => 'ill-events.webp',
+		'microsoft-cloud-and-power-platform' => 'ill-cloud.webp',
+		'cybersecurity'                      => 'ill-security.svg',
+		'network-and-it-services'            => 'ill-network.webp',
 	);
 
-	/* Proof from the seed: case studies and testimonials tagged with this solution. */
-	$fbf_cases  = 'hosting-and-maintenance' === $fbf_post->post_name ? array() : fbf_data( 'case_studies', $fbf_slug );
-	$fbf_quotes = array_slice( fbf_data( 'testimonials', $fbf_slug ), 0, $fbf_cases ? 2 : 3 );
+	/* Proof from the seed: 5by5's own tools and testimonials tagged with this solution. */
+	$fbf_tools  = fbf_data( 'tools', $fbf_slug );
+	$fbf_quotes = array_slice( fbf_data( 'testimonials', $fbf_slug ), 0, 3 );
+
+	/* Hero picture: the page photo, or an illustration of one of 5by5's tools. */
+	$fbf_hero_tool = null;
+	$fbf_hero_slug = get_post_meta( $fbf_post->ID, '_fbf_hero_tool', true );
+	foreach ( fbf_data( 'tools' ) as $fbf_t ) {
+		if ( $fbf_t['slug'] === $fbf_hero_slug ) {
+			$fbf_hero_tool = $fbf_t;
+		}
+	}
 
 	/* Section nav for a solution with sub-pages (Websites). */
 	$fbf_family = get_pages(
@@ -76,6 +86,10 @@ while ( have_posts() ) :
 			);
 			?>
 		</div>
+		<?php elseif ( $fbf_hero_tool ) : ?>
+		<div class="sol-hero__media sol-hero__media--tool">
+			<?php echo fbf_tool_img( $fbf_hero_tool, '(min-width: 64em) 560px, calc(100vw - 2rem)', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</div>
 		<?php endif; ?>
 	</div>
 </section>
@@ -99,26 +113,33 @@ while ( have_posts() ) :
 	</div>
 </div>
 
-	<?php if ( $fbf_cases || $fbf_quotes ) : ?>
-<section class="section section--white sol-proof" aria-labelledby="proof-title">
+	<?php if ( $fbf_tools ) : ?>
+<section class="section section--ink sol-tools" aria-labelledby="tools-title">
 	<div class="wrap">
-		<h2 class="section-head__title sol-proof__title" id="proof-title"><?php echo $fbf_cases ? esc_html__( 'Selected work', 'fivebyfive' ) : esc_html__( 'What our clients say', 'fivebyfive' ); ?></h2>
-		<?php foreach ( $fbf_cases as $fbf_case ) : ?>
-		<article class="sol-case<?php echo ! empty( $fbf_case['fit'] ) ? ' case--contain' : ''; ?>" aria-labelledby="case-<?php echo esc_attr( $fbf_case['slug'] ); ?>" data-reveal>
-			<div class="case__media">
-				<?php echo fbf_media_img( $fbf_case['image'], '(min-width: 56em) 420px, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</div>
-			<div class="sol-case__body">
-				<p class="sol-case__summary"><?php echo esc_html( $fbf_case['summary'] ); ?></p>
-				<h3 class="sol-case__title" id="case-<?php echo esc_attr( $fbf_case['slug'] ); ?>"><?php echo esc_html( $fbf_case['title'] ); ?></h3>
-				<?php if ( ! empty( $fbf_case['figure'] ) ) : ?>
-				<p class="sol-case__figure"><strong><?php echo esc_html( $fbf_case['figure'] ); ?></strong> <?php echo esc_html( $fbf_case['figure_label'] ); ?></p>
-				<?php endif; ?>
-				<p class="sol-case__text"><?php echo esc_html( $fbf_case['text'] ); ?></p>
-			</div>
-		</article>
-		<?php endforeach; ?>
-		<?php if ( $fbf_quotes ) : ?>
+		<div class="section-head section-head--split">
+			<h2 class="section-head__title" id="tools-title"><?php esc_html_e( 'Tools we built for this work', 'fivebyfive' ); ?></h2>
+			<p class="section-head__text"><?php esc_html_e( 'When an off-the-shelf product doesn’t fit the job, we build our own.', 'fivebyfive' ); ?></p>
+		</div>
+		<ul class="built-grid built-grid--<?php echo (int) min( 4, count( $fbf_tools ) ); ?>" role="list">
+			<?php foreach ( $fbf_tools as $fbf_n => $fbf_tool ) : ?>
+			<li class="built-card" data-reveal style="--d:<?php echo (int) $fbf_n; ?>">
+				<div class="built-card__media">
+					<?php echo fbf_tool_img( $fbf_tool, '(min-width: 64em) 380px, (min-width: 40em) 45vw, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</div>
+				<p class="built-card__tag"><?php echo esc_html( $fbf_tool['tagline'] ); ?></p>
+				<h3 class="built-card__name"><a href="<?php echo esc_url( home_url( '/tools/#' . $fbf_tool['slug'] ) ); ?>"><?php echo esc_html( $fbf_tool['name'] ); ?></a></h3>
+				<p class="built-card__desc"><?php echo esc_html( $fbf_tool['description'] ); ?></p>
+			</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+	<?php endif; ?>
+
+	<?php if ( $fbf_quotes ) : ?>
+<section class="section section--white sol-proof<?php echo 1 === count( $fbf_quotes ) || ! $fbf_tools ? ' sol-proof--split' : ''; ?>" aria-labelledby="proof-title">
+	<div class="wrap">
+		<h2 class="section-head__title sol-proof__title" id="proof-title"><?php esc_html_e( 'What our clients say', 'fivebyfive' ); ?></h2>
 		<div class="sol-quotes">
 			<?php
 			foreach ( $fbf_quotes as $fbf_q ) {
@@ -126,7 +147,6 @@ while ( have_posts() ) :
 			}
 			?>
 		</div>
-		<?php endif; ?>
 	</div>
 </section>
 	<?php endif; ?>
@@ -148,7 +168,7 @@ while ( have_posts() ) :
 			<li>
 				<a class="sol-more__link" href="<?php echo esc_url( $fbf_other['url'] ); ?>">
 					<?php if ( isset( $fbf_ill[ $fbf_other['slug'] ] ) ) : ?>
-					<img src="<?php echo esc_url( fbf_asset( 'img/' . $fbf_ill[ $fbf_other['slug'] ] . '.webp' ) ); ?>" width="240" height="240" alt="" loading="lazy" decoding="async">
+					<img src="<?php echo esc_url( fbf_asset( 'img/' . $fbf_ill[ $fbf_other['slug'] ] ) ); ?>" width="240" height="240" alt="" loading="lazy" decoding="async">
 					<?php endif; ?>
 					<span class="sol-more__name"><?php echo esc_html( $fbf_other['title'] ); ?></span>
 					<span class="sol-more__desc"><?php echo esc_html( $fbf_other['desc'] ); ?></span>

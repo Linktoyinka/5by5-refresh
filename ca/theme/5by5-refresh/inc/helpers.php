@@ -151,7 +151,7 @@ function fbf_crumbs() {
 /**
  * Attachment ID of an image imported by the Playground seed.
  *
- * @param string $file Seed file name, e.g. "verigrain.webp".
+ * @param string $file Seed file name, e.g. "network-it.webp".
  * @return int
  */
 function fbf_media_id( $file ) {
@@ -201,10 +201,10 @@ function fbf_media_img( $file, $sizes, $attr = array() ) {
 }
 
 /**
- * Shared content saved by the seed (case studies, testimonials, clients, tools).
+ * Shared content saved by the seed (testimonials, clients, tools).
  *
- * @param string      $set case_studies|testimonials|clients|tools.
- * @param string|null $tag Only rows tagged with (or whose solution is) this page slug.
+ * @param string      $set testimonials|clients|tools.
+ * @param string|null $tag Only rows tagged with this solution page slug.
  * @return array
  */
 function fbf_data( $set, $tag = null ) {
@@ -219,7 +219,7 @@ function fbf_data( $set, $tag = null ) {
 		array_filter(
 			$rows,
 			function ( $row ) use ( $tag ) {
-				return ( isset( $row['tags'] ) && in_array( $tag, (array) $row['tags'], true ) ) || ( isset( $row['solution'] ) && $row['solution'] === $tag );
+				return isset( $row['tags'] ) && in_array( $tag, (array) $row['tags'], true );
 			}
 		)
 	);
@@ -306,5 +306,25 @@ function fbf_address_link( $class = '', $label = '' ) {
 		$label ? '<span class="reach__label">' . esc_html( $label ) . '</span>' : '',
 		esc_html( FBF_ADDRESS ),
 		esc_html__( ', open 5by5’s address in Google Maps (opens in a new tab)', 'fivebyfive' )
+	);
+}
+
+/**
+ * A tool illustration (WebP, 640w and 1200w) from assets/img/tools.
+ *
+ * @param array  $tool  Tool row from the seed.
+ * @param string $sizes sizes attribute.
+ * @param bool   $eager Load eagerly (above the fold).
+ * @return string
+ */
+function fbf_tool_img( $tool, $sizes, $eager = false ) {
+	$base = 'img/tools/' . $tool['slug'];
+	return sprintf(
+		'<img src="%1$s" srcset="%1$s 640w, %2$s 1200w" sizes="%3$s" width="1200" height="750" alt="%4$s" %5$s decoding="async">',
+		esc_url( fbf_asset( $base . '-640.webp' ) ),
+		esc_url( fbf_asset( $base . '-1200.webp' ) ),
+		esc_attr( $sizes ),
+		esc_attr( $tool['alt'] ),
+		$eager ? 'fetchpriority="high"' : 'loading="lazy"'
 	);
 }

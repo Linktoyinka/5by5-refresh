@@ -17,6 +17,10 @@
 		},
 		{
 			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; wp_mkdir_p( WPMU_PLUGIN_DIR ); copy( '/wordpress/wp-content/fbf-seed/mu-plugins/fbf-mail-capture.php', WPMU_PLUGIN_DIR . '/fbf-mail-capture.php' );"
+		},
+		{
+			"step": "runPHP",
 			"code": "<?php require_once '/wordpress/wp-load.php'; require '/wordpress/wp-content/fbf-seed/seed.php';"
 		}
 	]

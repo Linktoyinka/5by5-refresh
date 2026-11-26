@@ -12,7 +12,11 @@
   ],
   "cta": "Open Falcon",
   "access": "Team sign-in required",
-  "alt": "Simulated view of the Falcon fleet dashboard with sample data"
+  "alt": "Simulated view of the Falcon fleet dashboard with sample data",
+  "tags": [
+   "websites"
+  ],
+  "home": true
  },
  {
   "slug": "streamcontrol",
@@ -27,7 +31,11 @@
   ],
   "cta": "Open StreamControl",
   "access": "Sign-in by invitation",
-  "alt": "Simulated StreamControl venue page with invented streams"
+  "alt": "Simulated StreamControl venue page with invented streams",
+  "tags": [
+   "virtual-and-hybrid-events"
+  ],
+  "home": true
  },
  {
   "slug": "showlock",
@@ -43,7 +51,11 @@
   ],
   "cta": "Download ShowLock",
   "access": "Free download for Windows",
-  "alt": "Simulated ShowLock speaker display and tech window with the display sent as an NDI source, sample data"
+  "alt": "Simulated ShowLock speaker display and tech window with the display sent as an NDI source, sample data",
+  "tags": [
+   "virtual-and-hybrid-events"
+  ],
+  "home": true
  },
  {
   "slug": "dropshow",
@@ -58,7 +70,12 @@
   ],
   "cta": "Open Dropshow",
   "access": "Sign-in required to manage shows",
-  "alt": "Simulated Dropshow slideshow screen with illustrated sample photos"
+  "alt": "Simulated Dropshow slideshow screen with illustrated sample photos",
+  "tags": [
+   "virtual-and-hybrid-events",
+   "microsoft-cloud-and-power-platform"
+  ],
+  "home": false
  },
  {
   "slug": "fortissimo",
@@ -73,7 +90,9 @@
   ],
   "cta": "Visit Fortissimo",
   "access": "Open to everyone, free to register",
-  "alt": "Fortissimo stage plot editor showing a real stage plot"
+  "alt": "Fortissimo stage plot editor showing a real stage plot",
+  "tags": [],
+  "home": false
  },
  {
   "slug": "maplconnect",
@@ -88,7 +107,9 @@
   ],
   "cta": "Visit MAPLConnect",
   "access": "Open to everyone, in preview",
-  "alt": "Simulated MAPLConnect weekly release list with invented artists"
+  "alt": "Simulated MAPLConnect weekly release list with invented artists",
+  "tags": [],
+  "home": false
  },
  {
   "slug": "media-project-manager",
@@ -103,7 +124,9 @@
   ],
   "cta": "Open Project Manager",
   "access": "Team sign-in required",
-  "alt": "Simulated Media Project Manager timeline with invented projects"
+  "alt": "Simulated Media Project Manager timeline with invented projects",
+  "tags": [],
+  "home": false
  },
  {
   "slug": "srt-relay",
@@ -118,6 +141,11 @@
   ],
   "cta": "Open SRT Relay",
   "access": "Team sign-in required",
-  "alt": "Simulated SRT Relay monitoring dashboard with invented streams and reserved example addresses"
+  "alt": "Simulated SRT Relay monitoring dashboard with invented streams and reserved example addresses",
+  "tags": [
+   "virtual-and-hybrid-events",
+   "network-and-it-services"
+  ],
+  "home": true
  }
 ]

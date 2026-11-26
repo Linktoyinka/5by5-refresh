@@ -1,6 +1,6 @@
 <?php
 /**
- * Home page: hero, solutions, selected work, testimonials, clients, tools.
+ * Home page: hero, solutions, built in-house tools, testimonials, clients.
  *
  * Content comes from the seed (page meta and the fbf_* options), so the
  * template only arranges it.
@@ -18,11 +18,11 @@ get_header();
 $fbf_five = '1111110000111100000111110';
 
 $fbf_ill = array(
-	'websites'                           => 'ill-websites',
-	'virtual-and-hybrid-events'          => 'ill-events',
-	'microsoft-cloud-and-power-platform' => 'ill-cloud',
-	'cybersecurity'                      => 'ill-security',
-	'network-and-it-services'            => 'ill-network',
+	'websites'                           => 'ill-websites.webp',
+	'virtual-and-hybrid-events'          => 'ill-events.webp',
+	'microsoft-cloud-and-power-platform' => 'ill-cloud.webp',
+	'cybersecurity'                      => 'ill-security.svg',
+	'network-and-it-services'            => 'ill-network.webp',
 );
 
 $fbf_solutions = fbf_solutions();
@@ -30,10 +30,8 @@ $fbf_sol_by    = array();
 foreach ( $fbf_solutions as $fbf_sol ) {
 	$fbf_sol_by[ $fbf_sol['slug'] ] = $fbf_sol;
 }
-$fbf_cases   = fbf_data( 'case_studies' );
 $fbf_quotes  = fbf_data( 'testimonials' );
 $fbf_tools   = fbf_data( 'tools' );
-$fbf_dev     = get_page_by_path( 'websites/development' );
 ?>
 <section class="hero" aria-labelledby="hero-title">
 	<div class="wrap hero__inner">
@@ -46,7 +44,7 @@ $fbf_dev     = get_page_by_path( 'websites/development' );
 					<?php esc_html_e( 'Let’s connect', 'fivebyfive' ); ?>
 					<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</a>
-				<a class="btn btn--ghost btn--lg" href="#work"><?php esc_html_e( 'See our work', 'fivebyfive' ); ?></a>
+				<a class="btn btn--ghost btn--lg" href="#built"><?php esc_html_e( 'See what we build', 'fivebyfive' ); ?></a>
 			</div>
 		</div>
 		<div class="hero__grid" aria-hidden="true">
@@ -70,7 +68,7 @@ $fbf_dev     = get_page_by_path( 'websites/development' );
 			<?php foreach ( $fbf_solutions as $fbf_n => $fbf_sol ) : ?>
 			<li class="solution-row" data-reveal style="--d:<?php echo (int) $fbf_n; ?>">
 				<?php if ( isset( $fbf_ill[ $fbf_sol['slug'] ] ) ) : ?>
-				<img class="solution-row__ill" src="<?php echo esc_url( fbf_asset( 'img/' . $fbf_ill[ $fbf_sol['slug'] ] . '.webp' ) ); ?>" width="240" height="240" alt="" loading="lazy" decoding="async">
+				<img class="solution-row__ill" src="<?php echo esc_url( fbf_asset( 'img/' . $fbf_ill[ $fbf_sol['slug'] ] ) ); ?>" width="240" height="240" alt="" loading="lazy" decoding="async">
 				<?php endif; ?>
 				<h3 class="solution-row__title"><a href="<?php echo esc_url( $fbf_sol['url'] ); ?>"><?php echo esc_html( $fbf_sol['title'] ); ?></a></h3>
 				<p class="solution-row__text"><?php echo esc_html( $fbf_sol['text'] ? $fbf_sol['text'] : $fbf_sol['desc'] ); ?></p>
@@ -83,59 +81,65 @@ $fbf_dev     = get_page_by_path( 'websites/development' );
 <?php endif; ?>
 
 <?php
-if ( $fbf_cases ) :
-	$fbf_feature = $fbf_cases[0];
-	$fbf_rest    = array_slice( $fbf_cases, 1 );
+/*
+ * Built in-house: four of the tools 5by5 designed and runs (from their Tools
+ * page), paired with the College of Dental Surgeons testimonial about the
+ * software 5by5 built for them.
+ */
+$fbf_featured = array_values(
+	array_filter(
+		$fbf_tools,
+		function ( $t ) {
+			return ! empty( $t['home'] );
+		}
+	)
+);
+$fbf_cdss     = null;
+foreach ( $fbf_quotes as $fbf_q ) {
+	if ( false !== strpos( $fbf_q['role'], 'Dental Surgeons' ) ) {
+		$fbf_cdss = $fbf_q;
+	}
+}
+if ( $fbf_featured ) :
 	?>
-<section class="section section--ink work" id="work" aria-labelledby="work-title">
+<section class="section section--ink built" id="built" aria-labelledby="built-title">
 	<div class="wrap">
 		<div class="section-head section-head--split" data-reveal>
-			<h2 class="section-head__title" id="work-title"><?php esc_html_e( 'We’re proud of what we do', 'fivebyfive' ); ?></h2>
-			<p class="section-head__text"><?php esc_html_e( 'We’ve helped dozens of companies grow and succeed in today’s competitive marketplace. A few projects from our portfolio:', 'fivebyfive' ); ?></p>
+			<h2 class="section-head__title" id="built-title"><?php esc_html_e( 'Built in-house', 'fivebyfive' ); ?></h2>
+			<p class="section-head__text built__quote"><?php esc_html_e( 'When an off-the-shelf product doesn’t fit the job, we build our own.', 'fivebyfive' ); ?></p>
 		</div>
-
-		<article class="case case--feature" aria-labelledby="case-<?php echo esc_attr( $fbf_feature['slug'] ); ?>" data-reveal>
-			<div class="case__media">
-				<?php echo fbf_media_img( $fbf_feature['image'], '(min-width: 64em) 640px, (min-width: 40em) 90vw, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</div>
-			<div class="case__body">
-				<p class="case__summary"><?php echo esc_html( $fbf_feature['summary'] ); ?></p>
-				<h3 class="case__title" id="case-<?php echo esc_attr( $fbf_feature['slug'] ); ?>"><?php echo esc_html( $fbf_feature['title'] ); ?></h3>
-				<?php if ( ! empty( $fbf_feature['figure'] ) ) : ?>
-				<p class="case__figure"><span class="case__figure-num"><?php echo esc_html( $fbf_feature['figure'] ); ?></span> <span class="case__figure-label"><?php echo esc_html( $fbf_feature['figure_label'] ); ?></span></p>
-				<?php endif; ?>
-				<p class="case__text"><?php echo esc_html( $fbf_feature['text'] ); ?></p>
-				<?php if ( isset( $fbf_sol_by[ $fbf_feature['solution'] ] ) ) : ?>
-				<a class="link-arrow" href="<?php echo esc_url( $fbf_sol_by[ $fbf_feature['solution'] ]['url'] ); ?>">
-					<?php echo esc_html( $fbf_sol_by[ $fbf_feature['solution'] ]['title'] ); ?>
-					<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				</a>
-				<?php endif; ?>
-			</div>
-		</article>
-
-		<div class="case-grid">
-			<?php foreach ( $fbf_rest as $fbf_n => $fbf_case ) : ?>
-			<article class="case case--<?php echo 0 === $fbf_n ? 'tall' : 'row'; ?><?php echo ! empty( $fbf_case['fit'] ) ? ' case--contain' : ''; ?>" aria-labelledby="case-<?php echo esc_attr( $fbf_case['slug'] ); ?>" data-reveal style="--d:<?php echo (int) $fbf_n; ?>">
-				<div class="case__media">
-					<?php echo fbf_media_img( $fbf_case['image'], 0 === $fbf_n ? '(min-width: 64em) 560px, calc(100vw - 2rem)' : '(min-width: 64em) 240px, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<ul class="built-grid" role="list">
+			<?php foreach ( $fbf_featured as $fbf_n => $fbf_tool ) : ?>
+			<li class="built-card<?php echo 0 === $fbf_n ? ' built-card--lead' : ''; ?>" data-reveal style="--d:<?php echo (int) $fbf_n; ?>">
+				<div class="built-card__media">
+					<?php echo fbf_tool_img( $fbf_tool, 0 === $fbf_n ? '(min-width: 64em) 720px, calc(100vw - 2rem)' : '(min-width: 64em) 360px, (min-width: 40em) 45vw, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
-				<div class="case__body">
-					<p class="case__summary"><?php echo esc_html( $fbf_case['summary'] ); ?></p>
-					<h3 class="case__title" id="case-<?php echo esc_attr( $fbf_case['slug'] ); ?>"><?php echo esc_html( $fbf_case['title'] ); ?></h3>
-					<p class="case__text"><?php echo esc_html( $fbf_case['text'] ); ?></p>
-				</div>
-			</article>
+				<p class="built-card__tag"><?php echo esc_html( $fbf_tool['tagline'] ); ?></p>
+				<h3 class="built-card__name"><a href="<?php echo esc_url( home_url( '/tools/#' . $fbf_tool['slug'] ) ); ?>"><?php echo esc_html( $fbf_tool['name'] ); ?></a></h3>
+				<?php if ( 0 === $fbf_n ) : ?>
+				<p class="built-card__desc"><?php echo esc_html( $fbf_tool['description'] ); ?></p>
+				<?php endif; ?>
+			</li>
 			<?php endforeach; ?>
-		</div>
-		<?php if ( $fbf_dev ) : ?>
-		<p class="work__more" data-reveal>
-			<a class="link-arrow" href="<?php echo esc_url( get_permalink( $fbf_dev ) ); ?>">
-				<?php esc_html_e( 'How we build websites and apps', 'fivebyfive' ); ?>
+		</ul>
+		<div class="built__foot">
+			<?php if ( $fbf_cdss ) : ?>
+				<?php
+				get_template_part(
+					'template-parts/testimonial',
+					null,
+					array(
+						'row'   => $fbf_cdss,
+						'class' => 'quote--dark built__voice',
+					)
+				);
+				?>
+			<?php endif; ?>
+			<a class="btn btn--lime" href="<?php echo esc_url( home_url( '/tools/' ) ); ?>">
+				<?php /* translators: %d: number of tools. */ echo esc_html( sprintf( __( 'See all %d tools', 'fivebyfive' ), count( $fbf_tools ) ) ); ?>
 				<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>
-		</p>
-		<?php endif; ?>
+		</div>
 	</div>
 </section>
 <?php endif; ?>
@@ -150,6 +154,12 @@ if ( $fbf_quotes ) :
 		}
 	}
 	$fbf_lead_quote = $fbf_quotes[ $fbf_lead ];
+	$fbf_quotes     = array_filter(
+		$fbf_quotes,
+		function ( $q ) {
+			return false === strpos( $q['role'], 'Dental Surgeons' );
+		}
+	);
 	unset( $fbf_quotes[ $fbf_lead ] );
 	$fbf_quotes = array_values( $fbf_quotes );
 	$fbf_more   = max( 0, count( $fbf_quotes ) - 2 );
@@ -194,30 +204,6 @@ if ( $fbf_quotes ) :
 
 <?php get_template_part( 'template-parts/clients' ); ?>
 
-<?php if ( $fbf_tools ) : ?>
-<section class="section section--ink built" aria-labelledby="built-title">
-	<div class="wrap built__inner">
-		<div class="built__copy" data-reveal>
-			<h2 class="section-head__title" id="built-title"><?php esc_html_e( 'Tools we’ve built', 'fivebyfive' ); ?></h2>
-			<p class="built__quote"><?php esc_html_e( 'When an off-the-shelf product doesn’t fit the job, we build our own.', 'fivebyfive' ); ?></p>
-			<p class="built__text"><?php esc_html_e( 'Software we designed, built and run in-house, for our own work and for the people we work with.', 'fivebyfive' ); ?></p>
-			<a class="btn btn--lime" href="<?php echo esc_url( home_url( '/tools/' ) ); ?>">
-				<?php /* translators: %d: number of tools. */ echo esc_html( sprintf( __( 'See all %d tools', 'fivebyfive' ), count( $fbf_tools ) ) ); ?>
-				<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</a>
-		</div>
-		<ul class="tool-list" role="list">
-			<?php foreach ( $fbf_tools as $fbf_n => $fbf_tool ) : ?>
-			<li data-reveal style="--d:<?php echo (int) ( $fbf_n % 4 ); ?>">
-				<a class="tool-list__link" href="<?php echo esc_url( home_url( '/tools/#' . $fbf_tool['slug'] ) ); ?>">
-					<span class="tool-list__name"><?php echo esc_html( $fbf_tool['name'] ); ?></span>
-					<span class="tool-list__tag"><?php echo esc_html( $fbf_tool['tagline'] ); ?></span>
-				</a>
-			</li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
-</section>
-<?php endif; ?>
+
 <?php
 get_footer();

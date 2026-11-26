@@ -2,8 +2,10 @@
 /**
  * Seeds the 5by5 Refresh concept site: options, pages, menus and media.
  *
- * Run by playground/blueprint.json after WordPress loads. Safe to run more
- * than once: existing pages, menus and images are reused, not duplicated.
+ * Run by playground/blueprint.json after WordPress loads, or on a real site
+ * with WP-CLI: wp eval-file path/to/seed/seed.php
+ * Safe to run more than once: existing pages, menus and images are reused.
+ * It never changes the admin email, so contact-form mail stays with the site owner.
  *
  * @package FiveByFive_Refresh
  */
@@ -21,19 +23,12 @@ $fbf_seed_dir = __DIR__;
 /* Page content is trusted seed markup: keep block classes and inline spans intact. */
 kses_remove_filters();
 
-/* Playground has no mail server: install a must-use plugin that keeps outgoing mail (Tools > Captured mail). */
-if ( ! is_dir( WPMU_PLUGIN_DIR ) ) {
-	wp_mkdir_p( WPMU_PLUGIN_DIR );
-}
-copy( __DIR__ . '/mu-plugins/fbf-mail-capture.php', WPMU_PLUGIN_DIR . '/fbf-mail-capture.php' );
-
 /* ---------- Options ---------- */
 update_option( 'blogname', '5by5' );
 update_option( 'blogdescription', 'Web, Cloud and IT Solutions' );
 update_option( 'blog_public', '0' );
 update_option( 'timezone_string', 'America/Regina' );
 update_option( 'date_format', 'F j, Y' );
-update_option( 'admin_email', 'web@5by5.ca' );
 update_option( 'permalink_structure', '/%postname%/' );
 
 /* ---------- Pages ---------- */
@@ -113,7 +108,7 @@ $fbf_pages = array(
 	'websites'                           => array( 'Websites', 'templates/solution.php', 10, 'website-development.webp', 'A designer sketching website page layouts at a desk, with wireframes on a large monitor' ),
 	'websites/development'               => array( 'Website Development', 'templates/solution.php', 11, 'website-development.webp', 'A designer sketching website page layouts at a desk, with wireframes on a large monitor' ),
 	'websites/hosting-and-maintenance'   => array( 'Website Hosting and Maintenance', 'templates/solution.php', 12, 'hosting-maintenance.webp', 'Code on three monitors in a dark, blue-lit room' ),
-	'virtual-and-hybrid-events'          => array( 'Virtual and Hybrid Events', 'templates/solution.php', 20, 'telemiracle-2021.webp', 'Two 5by5 operators at the video switcher during Telemiracle 2021, with program monitors above' ),
+	'virtual-and-hybrid-events'          => array( 'Virtual and Hybrid Events', 'templates/solution.php', 20, '', '' ),
 	'microsoft-cloud-and-power-platform' => array( 'Microsoft Cloud and Power Platform', 'templates/solution.php', 30, 'microsoft-cloud.webp', 'A city skyline with cloud icons linked across the sky' ),
 	'cybersecurity'                      => array( 'Cybersecurity', 'templates/solution.php', 40, 'cybersecurity.webp', 'A hand holding a tablet, overlaid with connected padlock icons' ),
 	'network-and-it-services'            => array( 'Network and IT Services', 'templates/solution.php', 50, 'network-it.webp', 'A technician at a desk in a network operations room with wall-mounted monitors' ),
@@ -193,19 +188,9 @@ update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $fbf_ids['home'] );
 update_option( 'wp_page_for_privacy_policy', $fbf_ids['privacy-policy'] );
 
-/* Case-study photos used by the home page and case study pages. */
-$fbf_case_images = array(
-	'dingwall-guitars.webp'      => 'A Dingwall bass guitar with a turquoise burl top, shown on the Dingwall Guitars website',
-	'dance-city-promotions.webp' => 'The Dance City Promotions watercolour logo',
-	'telemiracle-2021.webp'      => 'Two 5by5 operators at the video switcher during Telemiracle 2021, with program monitors above',
-	'verigrain.webp'             => 'Three Verigrain app screens showing how to create a digital record and take an accurate grain sample',
-);
-foreach ( $fbf_case_images as $fbf_file => $fbf_alt ) {
-	fbf_seed_image( $fbf_file, $fbf_alt );
-}
-
-/* ---------- Shared content: case studies, testimonials, clients, tools ---------- */
-foreach ( array( 'case-studies', 'testimonials', 'clients', 'tools' ) as $fbf_set ) {
+/* ---------- Shared content: testimonials, clients, tools ---------- */
+delete_option( 'fbf_case_studies' );
+foreach ( array( 'testimonials', 'clients', 'tools' ) as $fbf_set ) {
 	$fbf_json = __DIR__ . '/data/' . $fbf_set . '.json';
 	if ( is_readable( $fbf_json ) ) {
 		$fbf_rows = json_decode( file_get_contents( $fbf_json ), true ); // phpcs:ignore
