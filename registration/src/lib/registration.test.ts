@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { getSeedOrders } from "@/data/seed-orders";
 import {
   creditsFor, type Draft, emptyDraft, fieldId, newAttendee, pruneSessions, sessionSeatsLeft, sessionsFor, ticketPlacesLeft,
   timeSlots, validateAttendees, validatePurchaser, validateSessions,
 } from "./registration";
+
+const SEED_ORDERS = getSeedOrders();
 
 function filled(over: Partial<ReturnType<typeof newAttendee>> = {}) {
   return newAttendee({

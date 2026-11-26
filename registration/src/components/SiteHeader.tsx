@@ -28,6 +28,7 @@ export function SiteHeader() {
               <li key={item.href} className={item.href === "/register" ? "hidden sm:block" : undefined}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`relative flex min-h-11 items-center px-2.5 text-[15px] font-medium no-underline transition-colors sm:px-3 ${
                     isActive(item.href) ? "text-white" : "text-white/75 hover:text-white"

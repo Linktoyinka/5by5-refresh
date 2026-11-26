@@ -75,7 +75,7 @@ export function buildIcs(attendee: Attendee, origin: string, stamp = new Date())
 
   const sessions: Session[] = [...includedFor(attendee.ticketTypeId, attendee.day), ...attendee.sessionIds.map((id) => SESSION_BY_ID[id])]
     .filter(Boolean)
-    .sort((a, b) => (EVENT.days.findIndex((d) => d.id === a.day) - EVENT.days.findIndex((d) => d.id === b.day)) || a.start.localeCompare(b.start));
+    .sort((a, b) => (EVENT.days.findIndex((d) => d.id === a.day) - EVENT.days.findIndex((d) => d.id === b.day)) || (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
   for (const s of sessions) {
     const date = EVENT.days.find((d) => d.id === s.day)!.date;
     events.push([

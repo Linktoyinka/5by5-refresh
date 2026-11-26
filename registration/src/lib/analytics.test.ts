@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_NOW } from "@/data/event";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { getSeedOrders } from "@/data/seed-orders";
 import { creditBands, creditsEarned, localDate, promoStats, registrationsByDay, revenueByTicket, sessionFill, totals } from "./analytics";
 import { buildState } from "./checkin";
 import { attendeesCsv, csvCell, ordersCsv, toCsv } from "./csv";
+
+const SEED_ORDERS = getSeedOrders();
 
 const attendees = SEED_ORDERS.flatMap((o) => o.attendees);
 

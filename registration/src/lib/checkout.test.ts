@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { getSeedOrders } from "@/data/seed-orders";
 import { buildOrder, invoiceAllowed, nextReference, validateCard } from "./checkout";
 import { normaliseTicketCode, seededRandom } from "./codes";
 import { buildIcs, fold, utcStamp } from "./ics";
 import { type Draft, emptyDraft, newAttendee } from "./registration";
+
+const SEED_ORDERS = getSeedOrders();
 
 const NOW = new Date("2026-11-25T16:00:00Z");
 const good = { name: "Tanis Reimer", number: "4242 4242 4242 4242", expiry: "08/29", cvc: "123" };

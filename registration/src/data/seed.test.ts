@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import { normaliseTicketCode } from "@/lib/codes";
 import { promoUses, sessionSeats, ticketSeats } from "@/lib/capacity";
 import { PROMOS } from "./promos";
-import { SEED_ORDERS } from "./seed-orders";
+import { getSeedOrders } from "./seed-orders";
 import { BOOKABLE, SESSION_BY_ID } from "./sessions";
 import { TICKETS } from "./tickets";
+
+const SEED_ORDERS = getSeedOrders();
 
 const attendees = SEED_ORDERS.flatMap((o) => o.attendees);
 

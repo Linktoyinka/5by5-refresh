@@ -3,11 +3,13 @@ import { Icon, type IconName } from "@/components/Icon";
 import { Programme } from "@/components/Programme";
 import { TicketSeats } from "@/components/TicketSeats";
 import { EVENT } from "@/data/event";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { getSeedOrders } from "@/data/seed-orders";
 import { SESSIONS } from "@/data/sessions";
 import { TICKETS } from "@/data/tickets";
 import { sessionSeats, ticketSeats } from "@/lib/capacity";
 import { price } from "@/lib/format";
+
+const SEED_ORDERS = getSeedOrders();
 
 export default function EventPage() {
   const seats = Object.fromEntries(SESSIONS.map((s) => [s.id, sessionSeats(SEED_ORDERS, s.id)]));

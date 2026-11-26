@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { getSeedOrders } from "@/data/seed-orders";
 import { useLocalOrders } from "@/lib/store";
 import type { Order } from "@/lib/types";
 
@@ -11,5 +11,5 @@ import type { Order } from "@/lib/types";
  */
 export function useAllOrders(): Order[] {
   const local = useLocalOrders();
-  return useMemo(() => (local.length ? [...SEED_ORDERS, ...local] : SEED_ORDERS), [local]);
+  return useMemo(() => (local.length ? [...getSeedOrders(), ...local] : getSeedOrders()), [local]);
 }

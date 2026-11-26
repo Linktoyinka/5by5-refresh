@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { SEED_ORDERS } from "@/data/seed-orders";
+import { getSeedOrders } from "@/data/seed-orders";
 import { arrival, buildState, countArrivals, deskClock, deskTime, expectedOn, resolveScan, searchAttendees, seedCheckIns } from "./checkin";
 import type { Attendee, CheckInEvent } from "./types";
+
+const SEED_ORDERS = getSeedOrders();
 
 const attendees = SEED_ORDERS.flatMap((o) => o.attendees);
 const byCode = new Map(attendees.map((a) => [a.ticketCode, a]));
