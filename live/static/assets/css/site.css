@@ -228,8 +228,8 @@ main:focus { outline: none; }
 .rundown { border-block: 1px solid var(--line); background: var(--bg-2); }
 .rundown-inner { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: 1.1rem; }
 .rundown p { margin: 0; display: inline-flex; align-items: center; gap: 1.5rem; font-weight: 650; font-stretch: 80%; font-size: clamp(1.0625rem, .95rem + .6vw, 1.5rem); }
-.rundown p + p::before { content: ""; width: 6px; height: 6px; background: var(--signal); }
-@media (max-width: 47.99em) { .rundown p + p::before { display: none; } .rundown-inner { column-gap: 1.25rem; } .rundown p { color: var(--fg-2); } .rundown p:nth-child(odd) { color: var(--fg); } }
+.rundown p::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--signal); }
+@media (max-width: 47.99em) { .rundown-inner { justify-content: center; column-gap: 1.25rem; row-gap: .5rem; } .rundown p { gap: .6rem; } }
 @media (min-width: 48em) { .rundown-inner { justify-content: space-between; } }
 
 /* ---------- Services: channel list ---------- */
@@ -262,7 +262,6 @@ main:focus { outline: none; }
 .credit-list li { border-top: 1px solid var(--line-strong); padding: 1.25rem 0 1.75rem; }
 .credit-list h3 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: .98; }
 .credit-list p { margin: .6rem 0 0; color: var(--fg-2); max-width: 30rem; }
-.credit-list li:nth-child(-n+2) h3 { color: var(--signal); }
 @media (min-width: 48em) {
   .credits-head { grid-template-columns: 1fr 1fr; align-items: end; }
   .credit-list { grid-template-columns: 1fr 1fr; }
