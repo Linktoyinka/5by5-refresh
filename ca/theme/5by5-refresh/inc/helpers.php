@@ -289,3 +289,22 @@ function fbf_cta() {
 	}
 	return $cta;
 }
+
+/**
+ * The 5by5 address as a plain Google Maps link that opens in a new tab.
+ * No embedded map: the link is the whole feature.
+ *
+ * @param string $class CSS class for the link.
+ * @param string $label Optional visible label before the address.
+ */
+function fbf_address_link( $class = '', $label = '' ) {
+	printf(
+		'<a class="%1$s" href="%2$s" target="_blank" rel="noopener">%3$s%4$s<span class="reach__value">%5$s</span><span class="screen-reader-text">%6$s</span></a>',
+		esc_attr( $class ),
+		esc_url( FBF_MAPS_URL ),
+		fbf_icon( 'pin' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$label ? '<span class="reach__label">' . esc_html( $label ) . '</span>' : '',
+		esc_html( FBF_ADDRESS ),
+		esc_html__( ', open 5by5’s address in Google Maps (opens in a new tab)', 'fivebyfive' )
+	);
+}

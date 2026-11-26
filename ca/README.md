@@ -19,6 +19,10 @@ npx -y @wp-playground/cli@latest server --port=8882 \
 
 Run it from the `5by5-refresh` folder (or use absolute paths), then open http://127.0.0.1:8882/. Add `--login` to be signed in to wp-admin as `admin`. The site is rebuilt from the blueprint on every start, so nothing persists between runs.
 
+## Contact form
+
+The Contact page form posts back to itself and sends each valid message to the site's admin email with `wp_mail()` (nonce, honeypot and a 5-per-hour rate limit; nothing is stored or sent elsewhere). Playground has no mail server, so the seed installs a small must-use plugin that captures outgoing mail instead: start with `--login` and open **Tools > Captured mail** in wp-admin to read it. On a real host, remove `wp-content/mu-plugins/fbf-mail-capture.php` and mail goes out normally.
+
 ## Notes
 
 - The theme sends `noindex, nofollow` (meta robots and an `X-Robots-Tag` header). It is a concept only.

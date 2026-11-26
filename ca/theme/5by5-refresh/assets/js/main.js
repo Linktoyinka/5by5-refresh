@@ -113,6 +113,79 @@
 	if (desktop.addEventListener) desktop.addEventListener('change', onChange);
 	else desktop.addListener(onChange);
 
+	/* ---------- Contact form: client-side checks that mirror the server ---------- */
+	var focusMe = document.querySelector('[data-focus-on-load]');
+	if (focusMe) focusMe.focus();
+
+	var cform = document.querySelector('[data-cform]');
+	if (cform) {
+		var summary = cform.querySelector('[data-cform-summary]');
+		var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+		var phoneRe = /^[0-9+().\-\s]{7,24}$/;
+
+		var setError = function (field, label, msg) {
+			var id = field.id + '-error';
+			var old = document.getElementById(id);
+			if (old) old.remove();
+			var ids = (field.getAttribute('aria-describedby') || '').split(' ').filter(function (x) { return x && x !== id; });
+			if (msg) {
+				var p = document.createElement('p');
+				p.className = 'field__error';
+				p.id = id;
+				p.textContent = msg;
+				label.insertAdjacentElement('afterend', p);
+				ids.push(id);
+				field.setAttribute('aria-invalid', 'true');
+			} else {
+				field.removeAttribute('aria-invalid');
+			}
+			if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+			else field.removeAttribute('aria-describedby');
+		};
+
+		cform.addEventListener('submit', function (e) {
+			var errors = [];
+			cform.querySelectorAll('input[type="text"]:not([tabindex="-1"]), input[type="email"], input[type="tel"]').forEach(function (input) {
+				var v = input.value.trim();
+				var msg = '';
+				if (input.required && !v) msg = input.getAttribute('data-error');
+				else if (input.type === 'email' && v && !emailRe.test(v)) msg = input.getAttribute('data-error');
+				else if (input.type === 'tel' && v && !phoneRe.test(v)) msg = input.getAttribute('data-error');
+				setError(input, cform.querySelector('label[for="' + input.id + '"]'), msg);
+				if (msg) errors.push({ id: input.id, msg: msg });
+			});
+			cform.querySelectorAll('[data-required-group]').forEach(function (group) {
+				var msg = group.querySelector('input:checked') ? '' : group.getAttribute('data-error');
+				setError(group, group.querySelector('legend'), msg);
+				if (msg) errors.push({ id: group.querySelector('input').id, msg: msg });
+			});
+			if (!errors.length) return;
+
+			e.preventDefault();
+			summary.innerHTML = '';
+			var title = document.createElement('p');
+			title.className = 'form-errors__title';
+			title.textContent = 'Please fix the following:';
+			var ul = document.createElement('ul');
+			errors.forEach(function (err) {
+				var li = document.createElement('li');
+				var a = document.createElement('a');
+				a.href = '#' + err.id;
+				a.textContent = err.msg;
+				a.addEventListener('click', function (ev) {
+					ev.preventDefault();
+					document.getElementById(err.id).focus();
+				});
+				li.appendChild(a);
+				ul.appendChild(li);
+			});
+			summary.appendChild(title);
+			summary.appendChild(ul);
+			summary.hidden = false;
+			summary.focus();
+		});
+	}
+
 	/* ---------- "Show more" lists (testimonials on small screens) ---------- */
 	document.querySelectorAll('[data-more-btn]').forEach(function (btn) {
 		var list = document.getElementById(btn.getAttribute('aria-controls'));

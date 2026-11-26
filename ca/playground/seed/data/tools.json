@@ -3,48 +3,121 @@
   "slug": "falcon",
   "name": "Falcon",
   "tagline": "Hosting fleet management",
-  "url": "https://falcon.5by5.ca/"
+  "url": "https://falcon.5by5.ca/",
+  "description": "One screen for every web-hosting server we run. Falcon tracks what each server hosts, whether it is healthy, whether it is licensed, and whether it is being billed for.",
+  "features": [
+   "Health cards for the whole server fleet",
+   "Find any domain across every server",
+   "Backup, licence and billing tracking"
+  ],
+  "cta": "Open Falcon",
+  "access": "Team sign-in required",
+  "alt": "Simulated view of the Falcon fleet dashboard with sample data"
  },
  {
   "slug": "streamcontrol",
   "name": "StreamControl",
   "tagline": "Remote live-stream control",
-  "url": "https://streamcontrol.5by5.live/"
+  "url": "https://streamcontrol.5by5.live/",
+  "description": "Watch and run live-streaming computers at remote venues from a browser. Start and stop broadcasts, switch sources, mute audio and edit on-screen titles without being on site.",
+  "features": [
+   "Hold-to-stop protection on every broadcast",
+   "Live preview on each stream",
+   "Machine health monitoring with email alerts"
+  ],
+  "cta": "Open StreamControl",
+  "access": "Sign-in by invitation",
+  "alt": "Simulated StreamControl venue page with invented streams"
  },
  {
   "slug": "showlock",
   "name": "ShowLock",
   "tagline": "Slides in step, on every screen",
-  "url": "https://github.com/5by5live/showlock-releases/releases/latest"
+  "url": "https://github.com/5by5live/showlock-releases/releases/latest",
+  "description": "Keeps PowerPoint and PDF shows on two or more computers on the same slide over the venue network, with no cables or capture cards. A speaker display adds a clock, a shared timer and the slide count.",
+  "features": [
+   "Podium, overflow room and stream computers stay in step",
+   "Speaker display with clock, timer and message ticker",
+   "The speaker display as an NDI® source for vMix, OBS or a vision mixer",
+   "Cue and start shows on other machines from one place"
+  ],
+  "cta": "Download ShowLock",
+  "access": "Free download for Windows",
+  "alt": "Simulated ShowLock speaker display and tech window with the display sent as an NDI source, sample data"
  },
  {
   "slug": "dropshow",
   "name": "Dropshow",
   "tagline": "Live photo slideshows",
-  "url": "https://dropshow.5by5.live/"
+  "url": "https://dropshow.5by5.live/",
+  "description": "Turns a SharePoint or OneDrive folder into a live slideshow for any screen. Drop a photo into the folder and it appears on every screen within about a minute.",
+  "features": [
+   "Slow pan-and-zoom, crossfades and collages",
+   "Event title and scan-to-add code on screen",
+   "Built for unattended lobby and event screens"
+  ],
+  "cta": "Open Dropshow",
+  "access": "Sign-in required to manage shows",
+  "alt": "Simulated Dropshow slideshow screen with illustrated sample photos"
  },
  {
   "slug": "fortissimo",
   "name": "Fortissimo",
   "tagline": "Stage plots and band rigs",
-  "url": "https://fortissimo.live/"
+  "url": "https://fortissimo.live/",
+  "description": "For live-music acts and crews. Design equipment rigs on a to-scale grid, lay them out on a stage, and print or share clean riders and stage plots.",
+  "features": [
+   "Drag-and-drop rig builder",
+   "Share rigs between musicians",
+   "Patch planning and print-ready PDFs"
+  ],
+  "cta": "Visit Fortissimo",
+  "access": "Open to everyone, free to register",
+  "alt": "Fortissimo stage plot editor showing a real stage plot"
  },
  {
   "slug": "maplconnect",
   "name": "MAPLConnect",
   "tagline": "Canadian new-release registry",
-  "url": "https://maplconnect.ca/"
+  "url": "https://maplconnect.ca/",
+  "description": "A bilingual directory of new releases by Canadian artists, sorted by genre and province, with links to where each release can be heard.",
+  "features": [
+   "Collected daily from open music data",
+   "Canadian-content (MAPL) markers on each track",
+   "English and French throughout"
+  ],
+  "cta": "Visit MAPLConnect",
+  "access": "Open to everyone, in preview",
+  "alt": "Simulated MAPLConnect weekly release list with invented artists"
  },
  {
   "slug": "media-project-manager",
   "name": "Media Project Manager",
   "tagline": "Video project timelines",
-  "url": "https://pm.drg.media/"
+  "url": "https://pm.drg.media/",
+  "description": "A shared timeline of video and media projects for each organisation, showing progress, target dates and anything blocking the work at a glance.",
+  "features": [
+   "Timeline with progress and overdue markers",
+   "A reason recorded for every date change",
+   "Activity feed and email updates for followers"
+  ],
+  "cta": "Open Project Manager",
+  "access": "Team sign-in required",
+  "alt": "Simulated Media Project Manager timeline with invented projects"
  },
  {
   "slug": "srt-relay",
   "name": "SRT Relay",
   "tagline": "Live video relay",
-  "url": "https://relay.5by5.live/"
+  "url": "https://relay.5by5.live/",
+  "description": "Carries live video between production sites without either site opening its firewall, with a dashboard that shows the health of every stream.",
+  "features": [
+   "Bitrate, delay and packet loss for each stream",
+   "Preview any stream in the browser",
+   "Step-by-step connection settings for vMix"
+  ],
+  "cta": "Open SRT Relay",
+  "access": "Team sign-in required",
+  "alt": "Simulated SRT Relay monitoring dashboard with invented streams and reserved example addresses"
  }
 ]

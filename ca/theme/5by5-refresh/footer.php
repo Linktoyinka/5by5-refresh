@@ -70,7 +70,7 @@ $fbf_cta      = fbf_cta();
 				<li><a href="tel:<?php echo esc_attr( FBF_PHONE_TEL ); ?>"><?php echo fbf_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( FBF_PHONE ); ?></span></a></li>
 				<li><a href="mailto:<?php echo esc_attr( FBF_EMAIL ); ?>"><?php echo fbf_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( FBF_EMAIL ); ?></span></a></li>
 				<li><a href="<?php echo esc_url( FBF_BOOKING_URL ); ?>"><?php echo fbf_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php esc_html_e( 'Booking calendar', 'fivebyfive' ); ?></span></a></li>
-				<li><?php echo fbf_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><address><?php echo esc_html( FBF_ADDRESS ); ?></address></li>
+				<li><?php fbf_address_link(); ?></li>
 			</ul>
 		</div>
 	</div>

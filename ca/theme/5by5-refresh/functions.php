@@ -17,9 +17,11 @@ define( 'FBF_PHONE', '1.866.417.3326' );
 define( 'FBF_PHONE_TEL', '+18664173326' );
 define( 'FBF_EMAIL', 'web@5by5.ca' );
 define( 'FBF_ADDRESS', '3 - 135 Wheeler St, Saskatoon, SK S7P 0A4' );
+define( 'FBF_MAPS_URL', 'https://www.google.com/maps/search/?api=1&query=3-135+Wheeler+St+Saskatoon+SK' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/class-fbf-nav-walker.php';
+require get_template_directory() . '/inc/contact-form.php';
 
 /** Theme supports and menus. */
 add_action(
@@ -215,3 +217,29 @@ add_filter(
 /* theme.json exists only so groups render without the legacy inner wrapper; block CSS stays off. */
 add_filter( 'should_load_separate_core_block_assets', '__return_false' );
 add_filter( 'should_load_block_assets_on_demand', '__return_false' );
+
+/** A mistyped address should show the 404 page, not jump to a guessed page. */
+add_filter( 'do_redirect_guess_404_permalink', '__return_false' );
+add_filter(
+	'redirect_canonical',
+	function ( $url ) {
+		return is_404() ? false : $url;
+	}
+);
+
+
+
+
+/*
+ * Some servers (WordPress Playground among them) report a PHP_SELF that makes
+ * WordPress drop its 404 for unknown pretty URLs and serve the home page.
+ * If a pretty path matched no rewrite rule and set no query, it is a 404.
+ */
+add_action(
+	'parse_request',
+	function ( $wp ) {
+		if ( '' !== $wp->request && empty( $wp->matched_rule ) && empty( $wp->query_vars ) && get_option( 'permalink_structure' ) ) {
+			$wp->query_vars['error'] = '404';
+		}
+	}
+);
