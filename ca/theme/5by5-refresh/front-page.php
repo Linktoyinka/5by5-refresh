@@ -96,7 +96,7 @@ $fbf_featured = array_values(
 );
 $fbf_cdss     = null;
 foreach ( $fbf_quotes as $fbf_q ) {
-	if ( false !== strpos( $fbf_q['role'], 'Dental Surgeons' ) ) {
+	if ( false !== strpos( fbf_quote_org( $fbf_q ), 'Dental Surgeons' ) ) {
 		$fbf_cdss = $fbf_q;
 	}
 }
@@ -108,7 +108,7 @@ if ( $fbf_featured ) :
 			<h2 class="section-head__title" id="built-title"><?php esc_html_e( 'Built in-house', 'fivebyfive' ); ?></h2>
 			<p class="section-head__text built__quote"><?php esc_html_e( 'When an off-the-shelf product doesn’t fit the job, we build our own.', 'fivebyfive' ); ?></p>
 		</div>
-		<ul class="built-grid" role="list">
+		<ul class="built-grid built-grid--home" role="list">
 			<?php foreach ( $fbf_featured as $fbf_n => $fbf_tool ) : ?>
 			<li class="built-card<?php echo 0 === $fbf_n ? ' built-card--lead' : ''; ?>" data-reveal style="--d:<?php echo (int) $fbf_n; ?>">
 				<div class="built-card__media">
@@ -124,16 +124,7 @@ if ( $fbf_featured ) :
 		</ul>
 		<div class="built__foot">
 			<?php if ( $fbf_cdss ) : ?>
-				<?php
-				get_template_part(
-					'template-parts/testimonial',
-					null,
-					array(
-						'row'   => $fbf_cdss,
-						'class' => 'quote--dark built__voice',
-					)
-				);
-				?>
+				<?php get_template_part( 'template-parts/testimonials', null, array( 'quotes' => array( $fbf_cdss ) ) ); ?>
 			<?php endif; ?>
 			<a class="btn btn--lime" href="<?php echo esc_url( home_url( '/tools/' ) ); ?>">
 				<?php /* translators: %d: number of tools. */ echo esc_html( sprintf( __( 'See all %d tools', 'fivebyfive' ), count( $fbf_tools ) ) ); ?>
@@ -146,58 +137,35 @@ if ( $fbf_featured ) :
 
 <?php
 if ( $fbf_quotes ) :
-	/* Lead with the longest-standing client (LMC Canada, 25+ years). */
-	$fbf_lead = 0;
-	foreach ( $fbf_quotes as $fbf_k => $fbf_q ) {
-		if ( false !== strpos( $fbf_q['role'], 'LMC' ) ) {
-			$fbf_lead = $fbf_k;
+	/* Lead with the longest-standing client (LMC Canada, 25+ years); the CDSS quote is shown above. */
+	$fbf_lead = array();
+	$fbf_rest = array();
+	foreach ( $fbf_quotes as $fbf_q ) {
+		$fbf_org = fbf_quote_org( $fbf_q );
+		if ( false !== strpos( $fbf_org, 'Dental Surgeons' ) ) {
+			continue;
+		}
+		if ( false !== strpos( $fbf_org, 'LMC' ) ) {
+			$fbf_lead[] = $fbf_q;
+		} else {
+			$fbf_rest[] = $fbf_q;
 		}
 	}
-	$fbf_lead_quote = $fbf_quotes[ $fbf_lead ];
-	$fbf_quotes     = array_filter(
-		$fbf_quotes,
-		function ( $q ) {
-			return false === strpos( $q['role'], 'Dental Surgeons' );
-		}
-	);
-	unset( $fbf_quotes[ $fbf_lead ] );
-	$fbf_quotes = array_values( $fbf_quotes );
-	$fbf_more   = max( 0, count( $fbf_quotes ) - 2 );
-	/* translators: %d: number of testimonials. */
-	$fbf_more_label = sprintf( _n( 'Show %d more testimonial', 'Show %d more testimonials', $fbf_more, 'fivebyfive' ), $fbf_more );
 	?>
-<section class="section voices" aria-labelledby="voices-title">
+<section class="section section--white home-voices" aria-labelledby="voices-title">
 	<div class="wrap">
-		<div class="voices__lead" data-reveal>
-			<h2 class="voices__title" id="voices-title"><?php esc_html_e( 'What our clients say', 'fivebyfive' ); ?></h2>
-			<?php
-			get_template_part(
-				'template-parts/testimonial',
-				null,
-				array(
-					'row'   => $fbf_lead_quote,
-					'class' => 'quote--lead',
-				)
-			);
-			?>
-		</div>
-		<div class="voices__list" id="more-voices">
-			<?php
-			foreach ( $fbf_quotes as $fbf_k => $fbf_q ) {
-				get_template_part(
-					'template-parts/testimonial',
-					null,
-					array(
-						'row'   => $fbf_q,
-						'class' => $fbf_k >= 2 ? 'is-extra' : '',
-					)
-				);
-			}
-			?>
-		</div>
-		<?php if ( $fbf_more ) : ?>
-		<button class="btn btn--outline voices__toggle" type="button" aria-expanded="false" aria-controls="more-voices" data-more-btn data-more-label="<?php echo esc_attr( $fbf_more_label ); ?>" data-less-label="<?php esc_attr_e( 'Show fewer testimonials', 'fivebyfive' ); ?>"><?php echo esc_html( $fbf_more_label ); ?></button>
-		<?php endif; ?>
+		<?php
+		get_template_part(
+			'template-parts/testimonials',
+			null,
+			array(
+				'quotes'   => array_merge( $fbf_lead, $fbf_rest ),
+				'title'    => __( 'What our clients say', 'fivebyfive' ),
+				'title_id' => 'voices-title',
+				'more'     => true,
+			)
+		);
+		?>
 	</div>
 </section>
 <?php endif; ?>

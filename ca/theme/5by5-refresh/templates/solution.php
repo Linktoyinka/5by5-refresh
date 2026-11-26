@@ -120,11 +120,32 @@ while ( have_posts() ) :
 			<h2 class="section-head__title" id="tools-title"><?php esc_html_e( 'Tools we built for this work', 'fivebyfive' ); ?></h2>
 			<p class="section-head__text"><?php esc_html_e( 'When an off-the-shelf product doesn’t fit the job, we build our own.', 'fivebyfive' ); ?></p>
 		</div>
-		<ul class="built-grid built-grid--<?php echo (int) min( 4, count( $fbf_tools ) ); ?>" role="list">
+		<?php if ( 1 === count( $fbf_tools ) ) : ?>
+			<?php $fbf_tool = $fbf_tools[0]; ?>
+		<article class="tool-feature" aria-labelledby="tool-<?php echo esc_attr( $fbf_tool['slug'] ); ?>" data-reveal>
+			<div class="built-card__media tool-feature__media">
+				<?php echo fbf_tool_img( $fbf_tool, '(min-width: 56em) 680px, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</div>
+			<div class="tool-feature__body">
+				<p class="built-card__tag"><?php echo esc_html( $fbf_tool['tagline'] ); ?></p>
+				<h3 class="tool-feature__name" id="tool-<?php echo esc_attr( $fbf_tool['slug'] ); ?>"><?php echo esc_html( $fbf_tool['name'] ); ?></h3>
+				<ul class="fbf-checklist tool-feature__list">
+					<?php foreach ( array_slice( $fbf_tool['features'], 0, 3 ) as $fbf_feature ) : ?>
+					<li><?php echo esc_html( $fbf_feature ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<a class="link-arrow" href="<?php echo esc_url( home_url( '/tools/#' . $fbf_tool['slug'] ) ); ?>">
+					<?php /* translators: %s: tool name. */ echo esc_html( sprintf( __( 'More about %s', 'fivebyfive' ), $fbf_tool['name'] ) ); ?>
+					<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
+			</div>
+		</article>
+		<?php else : ?>
+			<ul class="built-grid built-grid--<?php echo (int) min( 4, count( $fbf_tools ) ); ?>" role="list">
 			<?php foreach ( $fbf_tools as $fbf_n => $fbf_tool ) : ?>
 			<li class="built-card" data-reveal style="--d:<?php echo (int) $fbf_n; ?>">
 				<div class="built-card__media">
-					<?php echo fbf_tool_img( $fbf_tool, '(min-width: 64em) 380px, (min-width: 40em) 45vw, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo fbf_tool_img( $fbf_tool, '(min-width: 64em) 420px, (min-width: 40em) 45vw, calc(100vw - 2rem)' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 				<p class="built-card__tag"><?php echo esc_html( $fbf_tool['tagline'] ); ?></p>
 				<h3 class="built-card__name"><a href="<?php echo esc_url( home_url( '/tools/#' . $fbf_tool['slug'] ) ); ?>"><?php echo esc_html( $fbf_tool['name'] ); ?></a></h3>
@@ -132,21 +153,25 @@ while ( have_posts() ) :
 			</li>
 			<?php endforeach; ?>
 		</ul>
+		<?php endif; ?>
 	</div>
 </section>
 	<?php endif; ?>
 
 	<?php if ( $fbf_quotes ) : ?>
-<section class="section section--white sol-proof<?php echo 1 === count( $fbf_quotes ) || ! $fbf_tools ? ' sol-proof--split' : ''; ?>" aria-labelledby="proof-title">
+<section class="section section--white sol-proof" aria-labelledby="proof-title">
 	<div class="wrap">
-		<h2 class="section-head__title sol-proof__title" id="proof-title"><?php esc_html_e( 'What our clients say', 'fivebyfive' ); ?></h2>
-		<div class="sol-quotes">
-			<?php
-			foreach ( $fbf_quotes as $fbf_q ) {
-				get_template_part( 'template-parts/testimonial', null, array( 'row' => $fbf_q ) );
-			}
-			?>
-		</div>
+		<?php
+		get_template_part(
+			'template-parts/testimonials',
+			null,
+			array(
+				'quotes'   => $fbf_quotes,
+				'title'    => __( 'What our clients say', 'fivebyfive' ),
+				'title_id' => 'proof-title',
+			)
+		);
+		?>
 	</div>
 </section>
 	<?php endif; ?>

@@ -17,7 +17,7 @@ get_header();
 /* The College of Dental Surgeons quote speaks to working with a local Saskatoon team. */
 $fbf_quote = null;
 foreach ( fbf_data( 'testimonials' ) as $fbf_row ) {
-	if ( false !== strpos( $fbf_row['role'], 'Dental Surgeons' ) ) {
+	if ( false !== strpos( fbf_quote_org( $fbf_row ), 'Dental Surgeons' ) ) {
 		$fbf_quote = $fbf_row;
 	}
 }
@@ -34,15 +34,15 @@ while ( have_posts() ) :
 
 	<?php if ( $fbf_quote ) : ?>
 <section class="section section--ink about-voice" aria-labelledby="voice-title">
-	<div class="wrap about-voice__inner">
-		<h2 class="about-voice__title" id="voice-title"><?php esc_html_e( 'Local, and in it for the long run', 'fivebyfive' ); ?></h2>
+	<div class="wrap">
 		<?php
 		get_template_part(
-			'template-parts/testimonial',
+			'template-parts/testimonials',
 			null,
 			array(
-				'row'   => $fbf_quote,
-				'class' => 'quote--lead quote--dark',
+				'quotes'   => array( $fbf_quote ),
+				'title'    => __( 'Local, and in it for the long run', 'fivebyfive' ),
+				'title_id' => 'voice-title',
 			)
 		);
 		?>

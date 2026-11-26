@@ -328,3 +328,13 @@ function fbf_tool_img( $tool, $sizes, $eager = false ) {
 		$eager ? 'fetchpriority="high"' : 'loading="lazy"'
 	);
 }
+
+/**
+ * Organisation of a testimonial (falls back to the role line in older data).
+ *
+ * @param array $row Testimonial row.
+ * @return string
+ */
+function fbf_quote_org( $row ) {
+	return ! empty( $row['org'] ) ? $row['org'] : ( isset( $row['role'] ) ? $row['role'] : '' );
+}
