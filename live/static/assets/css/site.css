@@ -542,3 +542,11 @@ main:focus { outline: none; }
 main [id], .error-summary, .confirm h2 { scroll-margin-top: calc(var(--header-h) + 1.25rem); }
 @media (max-width: 39.99em) { .tile { font-size: .9688rem; padding: .75rem .7rem; gap: .55rem; } }
 .contact-block, .quote-block { padding-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* ---------- WordPress theme additions ---------- */
+.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
+.form-alert { border: 2px solid #ff8a7a; background: #22110f; padding: 1rem 1.25rem; color: #ffd6cf; }
+.form-alert p { margin: 0; }
+.entry > :first-child { margin-top: 0; }
