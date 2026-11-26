@@ -1,14 +1,15 @@
 <?php
 /**
  * A set of testimonials, laid out by how many there are:
- * one is a full-width featured quote; two sit side by side; three or more
- * lead with a featured quote and follow with an even grid of the rest.
+ *   1    a full-width featured quote;
+ *   2-3  equal-height cards side by side;
+ *   4+   a scroll-snap slider (3 / 2 / 1 cards visible), with buttons, a
+ *        counter and arrow keys. Without JavaScript it is a swipeable row.
  *
  * Args:
- *   quotes   (array)  Testimonial rows, featured first.
+ *   quotes   (array)  Testimonial rows, most important first.
  *   title    (string) Optional heading (h2).
- *   title_id (string) Id for the heading, for aria-labelledby.
- *   more     (bool)   On small screens show two supporting quotes and a "Show more" button.
+ *   title_id (string) Id for the heading.
  *
  * @package FiveByFive_Refresh
  */
@@ -24,56 +25,83 @@ if ( ! $fbf_count ) {
 }
 $fbf_title  = isset( $args['title'] ) ? $args['title'] : '';
 $fbf_tid    = isset( $args['title_id'] ) ? $args['title_id'] : '';
-$fbf_more   = ! empty( $args['more'] );
-$fbf_list   = wp_unique_id( 'quotes-' );
-$fbf_layout = 1 === $fbf_count ? 'single' : ( 2 === $fbf_count ? 'pair' : 'feature' );
-$fbf_lead   = 'pair' === $fbf_layout ? array() : array( $fbf_quotes[0] );
-$fbf_rest   = 'pair' === $fbf_layout ? $fbf_quotes : array_slice( $fbf_quotes, 1 );
-$fbf_hidden = $fbf_more ? max( 0, count( $fbf_rest ) - 2 ) : 0;
+$fbf_layout = 1 === $fbf_count ? 'single' : ( $fbf_count <= 3 ? 'cards' : 'slider' );
+$fbf_track  = wp_unique_id( 'qtrack-' );
 ?>
+<?php if ( 'slider' === $fbf_layout ) : ?>
+<div class="voices voices--slider" role="region" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Client testimonials', 'fivebyfive' ); ?>" data-qslider>
+<?php else : ?>
 <div class="voices voices--<?php echo esc_attr( $fbf_layout ); ?>">
-	<?php if ( $fbf_title ) : ?>
-	<h2 class="voices__title"<?php echo $fbf_tid ? ' id="' . esc_attr( $fbf_tid ) . '"' : ''; ?>><?php echo esc_html( $fbf_title ); ?></h2>
+<?php endif; ?>
+	<?php if ( $fbf_title || 'slider' === $fbf_layout ) : ?>
+	<div class="voices__head">
+		<?php if ( $fbf_title ) : ?>
+		<h2 class="voices__title"<?php echo $fbf_tid ? ' id="' . esc_attr( $fbf_tid ) . '"' : ''; ?>><?php echo esc_html( $fbf_title ); ?></h2>
+		<?php endif; ?>
+		<?php if ( 'slider' === $fbf_layout ) : ?>
+		<div class="qslider__controls is-pending" data-qslider-controls>
+			<p class="qslider__count" aria-live="polite" data-qslider-count><?php echo esc_html( '1 / ' . $fbf_count ); ?></p>
+			<button class="qslider__btn" type="button" aria-controls="<?php echo esc_attr( $fbf_track ); ?>" data-qslider-prev>
+				<?php echo fbf_icon( 'arrow', 'is-flipped' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="screen-reader-text"><?php esc_html_e( 'Previous testimonial', 'fivebyfive' ); ?></span>
+			</button>
+			<button class="qslider__btn" type="button" aria-controls="<?php echo esc_attr( $fbf_track ); ?>" data-qslider-next>
+				<?php echo fbf_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="screen-reader-text"><?php esc_html_e( 'Next testimonial', 'fivebyfive' ); ?></span>
+			</button>
+		</div>
+		<?php endif; ?>
+	</div>
 	<?php endif; ?>
 
-	<?php foreach ( $fbf_lead as $fbf_row ) : ?>
+	<?php if ( 'single' === $fbf_layout ) : ?>
 	<div class="voices__feature" data-reveal>
 		<?php
 		get_template_part(
 			'template-parts/testimonial',
 			null,
 			array(
-				'row'  => $fbf_row,
+				'row'  => $fbf_quotes[0],
 				'size' => 'feature',
 			)
 		);
 		?>
 	</div>
-	<?php endforeach; ?>
-
-	<?php if ( $fbf_rest ) : ?>
-	<div class="voices__grid voices__grid--<?php echo (int) min( 3, count( $fbf_rest ) ); ?>" id="<?php echo esc_attr( $fbf_list ); ?>">
-		<?php foreach ( $fbf_rest as $fbf_i => $fbf_row ) : ?>
-		<div class="voices__item<?php echo $fbf_hidden && $fbf_i >= 2 ? ' is-extra' : ''; ?>">
+	<?php elseif ( 'cards' === $fbf_layout ) : ?>
+	<ul class="voices__cards voices__cards--<?php echo (int) $fbf_count; ?>" role="list">
+		<?php foreach ( $fbf_quotes as $fbf_row ) : ?>
+		<li class="voices__card">
 			<?php
 			get_template_part(
 				'template-parts/testimonial',
 				null,
 				array(
 					'row'  => $fbf_row,
-					'size' => 'pair' === $fbf_layout ? 'feature' : 'support',
+					'size' => 'card',
 				)
 			);
 			?>
-		</div>
+		</li>
 		<?php endforeach; ?>
+	</ul>
+	<?php else : ?>
+	<div class="qslider">
+		<div class="qslider__track" id="<?php echo esc_attr( $fbf_track ); ?>" role="group" tabindex="0" aria-label="<?php esc_attr_e( 'Slides. Scroll sideways or use the arrow keys.', 'fivebyfive' ); ?>" data-qslider-track>
+			<?php foreach ( $fbf_quotes as $fbf_i => $fbf_row ) : ?>
+			<div class="voices__card qslider__slide" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: slide number, 2: total. */ __( '%1$d of %2$d', 'fivebyfive' ), $fbf_i + 1, $fbf_count ) ); ?>">
+				<?php
+				get_template_part(
+					'template-parts/testimonial',
+					null,
+					array(
+						'row'  => $fbf_row,
+						'size' => 'card',
+					)
+				);
+				?>
+			</div>
+			<?php endforeach; ?>
+		</div>
 	</div>
-		<?php
-		if ( $fbf_hidden ) :
-			/* translators: %d: number of testimonials. */
-			$fbf_label = sprintf( _n( 'Show %d more testimonial', 'Show %d more testimonials', $fbf_hidden, 'fivebyfive' ), $fbf_hidden );
-			?>
-	<button class="btn btn--outline voices__toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $fbf_list ); ?>" data-more-btn data-more-label="<?php echo esc_attr( $fbf_label ); ?>" data-less-label="<?php esc_attr_e( 'Show fewer testimonials', 'fivebyfive' ); ?>"><?php echo esc_html( $fbf_label ); ?></button>
-		<?php endif; ?>
 	<?php endif; ?>
 </div>

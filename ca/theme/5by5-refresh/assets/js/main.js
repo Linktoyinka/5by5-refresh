@@ -186,23 +186,62 @@
 		});
 	}
 
-	/* ---------- "Show more" lists (testimonials on small screens) ---------- */
-	document.querySelectorAll('[data-more-btn]').forEach(function (btn) {
-		var list = document.getElementById(btn.getAttribute('aria-controls'));
-		if (!list) return;
-		btn.addEventListener('click', function () {
-			var open = btn.getAttribute('aria-expanded') !== 'true';
-			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-			list.classList.toggle('is-expanded', open);
-			btn.textContent = btn.getAttribute(open ? 'data-less-label' : 'data-more-label');
-			if (open) {
-				var first = list.querySelector('.is-extra');
-				if (first) {
-					first.setAttribute('tabindex', '-1');
-					first.focus();
-				}
+	/* ---------- Testimonial slider: scroll-snap row + buttons, counter, arrow keys ---------- */
+	document.querySelectorAll('[data-qslider]').forEach(function (root) {
+		var track = root.querySelector('[data-qslider-track]');
+		var slides = Array.prototype.slice.call(track.children);
+		var prev = root.querySelector('[data-qslider-prev]');
+		var next = root.querySelector('[data-qslider-next]');
+		var count = root.querySelector('[data-qslider-count]');
+		var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+		var timer;
+
+		var step = function () {
+			var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+			return slides[0].getBoundingClientRect().width + gap;
+		};
+		var update = function () {
+			var box = track.getBoundingClientRect();
+			if (!box.width) return;
+			var shown = slides.filter(function (s) {
+				var r = s.getBoundingClientRect();
+				return r.left >= box.left - 4 && r.right <= box.right + 4;
+			});
+			if (!shown.length) return;
+			var first = slides.indexOf(shown[0]) + 1;
+			var last = slides.indexOf(shown[shown.length - 1]) + 1;
+			count.textContent = (first === last ? first : first + '–' + last) + ' / ' + slides.length;
+			prev.setAttribute('aria-disabled', first === 1 ? 'true' : 'false');
+			next.setAttribute('aria-disabled', last === slides.length ? 'true' : 'false');
+			slides.forEach(function (s) { s.setAttribute('aria-hidden', shown.indexOf(s) > -1 ? 'false' : 'true'); });
+		};
+		var go = function (dir) {
+			track.scrollBy({ left: dir * step(), behavior: still.matches ? 'auto' : 'smooth' });
+		};
+
+		prev.addEventListener('click', function () { if (prev.getAttribute('aria-disabled') !== 'true') go(-1); });
+		next.addEventListener('click', function () { if (next.getAttribute('aria-disabled') !== 'true') go(1); });
+		track.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+				e.preventDefault();
+				go(e.key === 'ArrowRight' ? 1 : -1);
 			}
 		});
+		track.addEventListener('scroll', function () {
+			clearTimeout(timer);
+			timer = setTimeout(update, 90);
+		}, { passive: true });
+		window.addEventListener('resize', update);
+		// The section may not be laid out until it nears the viewport.
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				if (entries[0].isIntersecting) update();
+			}).observe(root);
+		}
+
+		root.classList.add('is-ready');
+		root.querySelector('[data-qslider-controls]').classList.remove('is-pending');
+		update();
 	});
 
 	/* ---------- Reveal on scroll ---------- */

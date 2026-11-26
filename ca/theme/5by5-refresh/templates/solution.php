@@ -33,7 +33,7 @@ while ( have_posts() ) :
 
 	/* Proof from the seed: 5by5's own tools and testimonials tagged with this solution. */
 	$fbf_tools  = fbf_data( 'tools', $fbf_slug );
-	$fbf_quotes = array_slice( fbf_data( 'testimonials', $fbf_slug ), 0, 3 );
+	$fbf_quotes = array_slice( fbf_data( 'testimonials', $fbf_slug ), 0, 2 );
 
 	/* Hero picture: the page photo, or an illustration of one of 5by5's tools. */
 	$fbf_hero_tool = null;

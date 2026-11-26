@@ -1,6 +1,6 @@
 <?php
 /**
- * One testimonial. Args: row (array), size ("feature" or "support").
+ * One testimonial. Args: row (array), size ("feature" or "card").
  *
  * The quote is the hero, set in the display face with a lime opening mark.
  * The attribution block shows the client's logo when it is in the client
