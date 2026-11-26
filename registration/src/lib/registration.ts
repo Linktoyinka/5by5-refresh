@@ -68,11 +68,12 @@ export function newAttendee(from?: Partial<DraftAttendee>): DraftAttendee {
   };
 }
 
-export function emptyDraft(): Draft {
+/** `firstId` gives the first attendee a fixed id, so the server-rendered form matches the first client render. */
+export function emptyDraft(firstId?: string): Draft {
   return {
     version: 1,
     step: 0,
-    attendees: [newAttendee()],
+    attendees: [newAttendee(firstId ? { id: firstId } : undefined)],
     purchaser: { name: "", email: "", phone: "", organization: "" },
     purchaserIsFirst: true,
     promoCode: null,

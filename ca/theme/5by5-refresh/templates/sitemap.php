@@ -2,7 +2,7 @@
 /**
  * Template Name: Site map
  *
- * Placeholder until this page type is designed; renders like page.php.
+ * Every published page, nested by parent.
  *
  * @package FiveByFive_Refresh
  */
@@ -11,4 +11,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-require get_template_directory() . '/page.php';
+get_header();
+
+while ( have_posts() ) :
+	the_post();
+	get_template_part( 'template-parts/page-hero' );
+	?>
+<div class="section">
+	<div class="wrap">
+		<nav class="sitemap" aria-label="<?php esc_attr_e( 'Site map', 'fivebyfive' ); ?>">
+			<ul>
+				<?php
+				wp_list_pages(
+					array(
+						'title_li'    => '',
+						'sort_column' => 'menu_order,post_title',
+					)
+				);
+				?>
+			</ul>
+		</nav>
+	</div>
+</div>
+	<?php
+endwhile;
+
+get_footer();

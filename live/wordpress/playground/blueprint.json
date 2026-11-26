@@ -1,0 +1,23 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "5by5 Live (concept)",
+		"description": "Boots the 5by5.live concept refresh: activates the theme, logs wp_mail to a file (Playground cannot send email), then seeds photos, pages, templates, menus, the front page, permalinks and search-engine visibility from the mounted seed folder.",
+		"author": "Abdullahi Afolabi"
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "activateTheme",
+			"themeFolderName": "5by5-live"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; if ( ! is_dir( WP_CONTENT_DIR . '/mu-plugins' ) ) { mkdir( WP_CONTENT_DIR . '/mu-plugins', 0777, true ); } copy( '/wordpress/wp-content/fbl-seed/playground-mail.php', WP_CONTENT_DIR . '/mu-plugins/fbl-playground-mail.php' ); require '/wordpress/wp-content/fbl-seed/seed.php';"
+		}
+	]
+}

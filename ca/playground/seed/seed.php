@@ -21,6 +21,12 @@ $fbf_seed_dir = __DIR__;
 /* Page content is trusted seed markup: keep block classes and inline spans intact. */
 kses_remove_filters();
 
+/* Playground has no mail server: install a must-use plugin that keeps outgoing mail (Tools > Captured mail). */
+if ( ! is_dir( WPMU_PLUGIN_DIR ) ) {
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+}
+copy( __DIR__ . '/mu-plugins/fbf-mail-capture.php', WPMU_PLUGIN_DIR . '/fbf-mail-capture.php' );
+
 /* ---------- Options ---------- */
 update_option( 'blogname', '5by5' );
 update_option( 'blogdescription', 'Web, Cloud and IT Solutions' );
@@ -44,7 +50,15 @@ function fbf_seed_content( $slug ) {
 		return '';
 	}
 	$html = trim( file_get_contents( $file ) ); // phpcs:ignore
-	return str_replace( '{{theme}}', get_template_directory_uri(), $html );
+	$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
+	return preg_replace_callback(
+		'/\{\{media:([a-z0-9.-]+)\}\}/',
+		function ( $m ) {
+			$id = fbf_seed_image( $m[1], '' );
+			return $id ? wp_get_attachment_image_url( $id, 'large' ) : '';
+		},
+		$html
+	);
 }
 
 /**
@@ -65,6 +79,9 @@ function fbf_seed_image( $file, $alt ) {
 		)
 	);
 	if ( $existing ) {
+		if ( $alt && ! get_post_meta( $existing[0], '_wp_attachment_image_alt', true ) ) {
+			update_post_meta( $existing[0], '_wp_attachment_image_alt', $alt );
+		}
 		return (int) $existing[0];
 	}
 	$src = __DIR__ . '/img/' . $file;

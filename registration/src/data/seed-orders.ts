@@ -84,7 +84,8 @@ function chooseSessions(ticket: TicketTypeId, day: DayId | null): string[] {
   }
   const dayIndex = { thu: 0, fri: 1, sat: 2 };
   return chosen
-    .sort((a, b) => dayIndex[a.day] - dayIndex[b.day] || a.start.localeCompare(b.start))
+    // Plain string comparison: "HH:MM" sorts correctly, and localeCompare is slow in a loop this size.
+    .sort((a, b) => dayIndex[a.day] - dayIndex[b.day] || (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
     .map((s) => s.id);
 }
 
@@ -235,4 +236,13 @@ function buildSeed(): Order[] {
   });
 }
 
-export const SEED_ORDERS: Order[] = buildSeed();
+let cache: Order[] | null = null;
+
+/**
+ * Built on first use rather than at import, so a page that only links to the
+ * desk (and prefetches its code) doesn't pay to generate 700 attendees.
+ */
+export function getSeedOrders(): Order[] {
+  if (!cache) cache = buildSeed();
+  return cache;
+}

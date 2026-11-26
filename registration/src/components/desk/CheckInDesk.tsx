@@ -31,7 +31,8 @@ export function CheckInDesk() {
   const [panel, setPanel] = useState<Panel>(null);
   const [printing, setPrinting] = useState<Attendee | null>(null);
   const [openedAt] = useState(() => Date.now());
-  const [clock, setClock] = useState<string | null>(null);
+  // Starts at 8:42 am on the server and the client alike, so the desk bar never changes height on load.
+  const [clock, setClock] = useState<string>(() => deskClock("thu", 0, 0));
   const codeRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -144,7 +145,7 @@ export function CheckInDesk() {
           </label>
           <p className="tabular ml-auto text-[15px] text-muted">
             {dayInfo.label}
-            {clock ? `, ${deskTime(clock)}` : ""}
+            , {deskTime(clock)}
           </p>
         </div>
       </div>
@@ -155,8 +156,8 @@ export function CheckInDesk() {
           <h2 id="scan-title" className="sr-only">
             Scan or type a ticket
           </h2>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
+            <div className="md:col-start-1 md:row-start-1">
               <Scanner onCode={(c) => handle(c, "scan")} />
               <form
                 className="mt-4 flex gap-2"
@@ -190,8 +191,21 @@ export function CheckInDesk() {
               <p id="code-hint" className="field-hint mt-1.5">
                 Handheld scanners that type the code and press Enter work here too.
               </p>
+            </div>
 
-              <section aria-labelledby="recent-title" className="mt-8">
+            <div ref={panelRef} tabIndex={-1} aria-live="polite" className="min-w-0 outline-none md:col-start-2 md:row-span-2 md:row-start-1">
+              <ResultPanel
+                panel={panel}
+                day={day}
+                state={state}
+                onCheckIn={(a, override) => handle(a.ticketCode, "search", override)}
+                onUndo={undo}
+                onPrint={printBadge}
+                onSearch={() => document.getElementById("desk-search")?.focus()}
+              />
+            </div>
+
+              <section aria-labelledby="recent-title" className="mt-3 md:col-start-1 md:row-start-2 md:mt-3">
                 <h2 id="recent-title" className="text-[24px]">
                   Latest arrivals
                 </h2>
@@ -211,23 +225,10 @@ export function CheckInDesk() {
                   </ol>
                 )}
               </section>
-            </div>
-
-            <div ref={panelRef} tabIndex={-1} aria-live="polite" className="min-w-0 outline-none">
-              <ResultPanel
-                panel={panel}
-                day={day}
-                state={state}
-                onCheckIn={(a, override) => handle(a.ticketCode, "search", override)}
-                onUndo={undo}
-                onPrint={printBadge}
-                onSearch={() => document.getElementById("desk-search")?.focus()}
-              />
-            </div>
           </div>
         </section>
 
-        {/* Right: live counts, search, recent arrivals */}
+        {/* Right: live counts and search */}
         <div className="grid min-w-0 grid-cols-1 content-start gap-8">
           <section aria-labelledby="counts-title">
             <div className="flex items-baseline justify-between gap-4">

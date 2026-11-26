@@ -29,7 +29,8 @@ const timeFmt = {
 export function RegisterFlow() {
   const router = useRouter();
   const orders = useAllOrders();
-  const [draft, setDraft] = useState<Draft | null>(null);
+  // Start from an empty form that the server can render too, then swap in saved progress.
+  const [draft, setDraft] = useState<Draft>(() => emptyDraft("a1"));
   const [restored, setRestored] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -38,7 +39,8 @@ export function RegisterFlow() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
+  /** Only changes the visitor makes are saved; loading a draft or a pass link isn't. */
+  const dirty = useRef(false);
 
   // Load saved progress, or start fresh with the pass picked on the event page.
   useEffect(() => {
@@ -47,20 +49,14 @@ export function RegisterFlow() {
     if (saved) {
       setRestored(saved.updatedAt);
       setDraft(saved.step > 2 ? { ...saved, step: 2 } : saved);
-    } else {
-      const d = emptyDraft();
-      if (pass && TICKET_BY_ID[pass]) d.attendees[0].ticketTypeId = pass;
-      setDraft(d);
+    } else if (pass && TICKET_BY_ID[pass]) {
+      setDraft((d) => ({ ...d, attendees: [{ ...d.attendees[0], ticketTypeId: pass }, ...d.attendees.slice(1)] }));
     }
   }, []);
 
   // Save progress on this device a moment after each change.
   useEffect(() => {
-    if (!draft) return;
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (!dirty.current) return;
     const t = window.setTimeout(() => {
       const stamped = { ...draft, updatedAt: new Date().toISOString() };
       const ok = saveDraft(stamped);
@@ -71,25 +67,21 @@ export function RegisterFlow() {
   }, [draft]);
 
   const pricing = useMemo(() => {
-    if (!draft) return null;
     const priced = draft.attendees.filter((a) => a.ticketTypeId) as Array<DraftAttendee & { ticketTypeId: TicketTypeId }>;
     return priceOrder(priced, draft.promoCode ? (findPromo(draft.promoCode) ?? null) : null);
   }, [draft]);
 
   const errors = useMemo(
-    () => (draft && showErrors ? validateStep(draft.step, draft, orders) : {}),
+    () => (showErrors ? validateStep(draft.step, draft, orders) : {}),
     [draft, showErrors, orders],
   );
   const errorList = Object.entries(errors);
 
-  if (!draft || !pricing) {
-    return <p className="py-10 text-muted" aria-live="polite">Loading your registration&hellip;</p>;
-  }
-
   const step = draft.step;
 
   function update(fn: (d: Draft) => Draft) {
-    setDraft((d) => (d ? fn(d) : d));
+    dirty.current = true;
+    setDraft(fn);
   }
 
   function updateAttendee(id: string, patch: Partial<DraftAttendee>) {
@@ -128,12 +120,12 @@ export function RegisterFlow() {
   }
 
   function next() {
-    const found = validateStep(step, draft!, orders);
+    const found = validateStep(step, draft, orders);
     if (Object.keys(found).length) {
       setShowErrors(true);
       if (step === 1) {
         const firstKey = Object.keys(found)[0];
-        const owner = draft!.attendees.find((x) => firstKey.startsWith(`${x.id}-`));
+        const owner = draft.attendees.find((x) => firstKey.startsWith(`${x.id}-`));
         if (owner) setActiveId(owner.id);
       }
       window.setTimeout(() => summaryRef.current?.focus(), 30);
@@ -142,14 +134,14 @@ export function RegisterFlow() {
     if (step < STEPS.length - 1) {
       goTo(step + 1);
     } else {
-      saveDraft({ ...draft!, step: 3, updatedAt: new Date().toISOString() });
+      saveDraft({ ...draft, step: 3, updatedAt: new Date().toISOString() });
       router.push("/register/payment");
     }
   }
 
   function startOver() {
     clearDraft();
-    firstRender.current = true;
+    dirty.current = false;
     setDraft(emptyDraft());
     setRestored(null);
     setSavedAt(null);
@@ -196,7 +188,7 @@ export function RegisterFlow() {
         </nav>
 
         <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h1 ref={headingRef} tabIndex={-1} className="text-[38px] sm:text-[46px]">
+          <h1 ref={headingRef} tabIndex={-1} className="text-[38px] focus:outline-none sm:text-[46px]">
             {step === 0 ? "Who's coming" : step === 1 ? "Sessions and credits" : "Review your order"}
           </h1>
           <p className="text-sm text-muted" role="status">
