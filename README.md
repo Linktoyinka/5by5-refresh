@@ -4,6 +4,8 @@ UI refresh concepts for two 5by5 sites, each delivered as a hand-coded custom Wo
 
 Concept by Abdullahi Afolabi. Not affiliated with 5by5 or Objectified Software Inc.
 
+Each WordPress theme also has its own repository: [5by5-ca-theme](https://github.com/Linktoyinka/5by5-ca-theme) and [5by5-live-theme](https://github.com/Linktoyinka/5by5-live-theme).
+
 ## The builds
 
 | Build | Today | Rebuild | Mobile PageSpeed |
